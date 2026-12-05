@@ -1,6 +1,6 @@
 ---
 name: codex-plus
-description: Use when a request is ambiguous, when editing or reviewing the user's existing work, or when interviewing the user about decisions before implementation.
+description: Use when in Codex.
 disable-model-invocation: true
 ---
 

@@ -66,7 +66,7 @@ preset = "strict"
 uv.lock merge=binary linguist-language=TOML linguist-generated=true -diff
 ```
 
-- An example justfile. Don't pass `--locked`. Use `uv run` in projects and `uvx <tool>@latest` elsewhere, and configure tools in the manifest rather than with flags:
+- An example justfile. Don't pass `--locked`. Use `uv run` in projects and `uvx <tool>@latest` elsewhere, and configure tools in the manifest rather than with flags, except output-only flags:
 
 ```just
 fmt:
@@ -75,13 +75,13 @@ fmt:
 check: _check-format lint test
 
 _check-format:
-    uv run ruff format --check
+    uv run ruff --quiet format --check
 
 lint:
-    uv run ruff check
+    uv run ruff --quiet check --output-format=concise
 
 typecheck:
-    uv run pyrefly check
+    uv run pyrefly check --progress-bar=no --output-format=min-text
 
 test:
     uv run pytest --quiet

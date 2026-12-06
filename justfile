@@ -15,13 +15,14 @@ test:
     uv run pytest --quiet
 
 # Run lint and type checks
-lint: (_ruff "check") (_pyrefly "check" "--progress-bar=no" "--output-format=min-text")
+lint: (_ruff "check" "--output-format=concise") typecheck
+
+# Run type checks
+typecheck:
+    uv run pyrefly check --progress-bar=no --output-format=min-text
 
 _ruff *args:
-    uv run ruff {{ args }}
-
-_pyrefly *args:
-    uv run pyrefly {{ args }}
+    uv run ruff --quiet {{ args }}
 
 _oxfmt *args:
     bunx oxfmt@latest {{ args }}

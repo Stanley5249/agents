@@ -74,7 +74,6 @@ Use Conventional Commits:
 
 These actions require explicit approval.
 
-- Drive a browser automation tool.
 - Install a tool other than the project's development tools. One-off `uvx` and `bunx` runs don't need approval. Show the reason and command first.
 - Take any remote action, such as a push, a merge, a PR, an issue, or a comment. Show the brief content or command first.
 - Create a worktree with an estimated 1 GB or more of compilation artifacts, such as in C or Rust projects. Virtual environments are allowed, such as in Python and JS projects.

@@ -72,7 +72,7 @@ uv.lock merge=binary linguist-language=TOML linguist-generated=true -diff
 fmt:
     uv run ruff format
 
-check: _check-format lint test
+check: _check-format lint typecheck test
 
 _check-format:
     uv run ruff --quiet format --check

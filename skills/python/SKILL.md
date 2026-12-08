@@ -86,14 +86,3 @@ typecheck:
 test:
     uv run pytest --quiet
 ```
-
-- In a pixi-managed environment, prefer the manifest fields that pixi shares with uv, such as dependencies and dependency groups. Some uv conventions apply to pixi as well; for example, run dev tools with `pixi run`.
-- In a pyproject-based Pixi workspace, add the dev group to the default environment. Pixi installs the group from PyPI and adds Python from `requires-python`, so keep only conda-only packages in `[tool.pixi.dependencies]`:
-
-```toml
-[dependency-groups]
-dev = ["pytest>=9.2.0,<10", "ruff>=0.17.6,<0.18", "pyrefly>=1.5.2,<2"]
-
-[tool.pixi.environments]
-default = ["dev"]
-```

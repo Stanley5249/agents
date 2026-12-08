@@ -8,7 +8,7 @@ description: Scaffold or migrate a repository, or change its tooling, including 
 Read the reference for each tool you touch, and the `rust`, `python`, or `javascript` skill for each language in the project:
 
 - oxfmt, or formatting JS, JSON, YAML, or Markdown: `references/oxfmt.md`.
-- pixi, for native or GPU dependencies: `references/pixi.md`.
+- Pixi: `references/pixi.md`.
 - Zed project settings: `references/zed.md`.
 - README and agent instruction files: `references/docs.md`.
 - Changelog and release notes: `references/release.md`.

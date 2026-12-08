@@ -1,23 +1,27 @@
 ---
-name: project-setup
-description: Scaffold or migrate a repository, or change its tooling, including oxfmt, pixi, tombi, Zed settings, CI, .gitattributes, licenses, README, agent instruction files, and release notes. Use when creating a project, adopting these conventions, editing any of those files, or formatting files with oxfmt.
+name: project-config
+description: Use when setting up or maintaining a project's development tools, repository conventions, or build and release workflows.
 ---
 
-# Project setup
+# Project configuration
 
-Read the reference for each tool you touch, and the `rust`, `python`, or `javascript` skill for each language in the project:
+Read the reference for each tool you touch and the `rust`, `python`, or `javascript` skill for each language in the project.
+
+## References
 
 - oxfmt, or formatting JS, JSON, YAML, or Markdown: `references/oxfmt.md`.
 - Pixi: `references/pixi.md`.
 - Zed project settings: `references/zed.md`.
-- README and agent instruction files: `references/docs.md`.
-- Changelog and release notes: `references/release.md`.
+- Agent configuration and instruction files: `references/coding-agents.md`.
+- README and Markdown documents: `references/docs.md`.
+- Changelogs and release notes: `references/release.md`.
 
 ## Repository metadata
 
 - Add `* text=auto eol=lf` to a root `.gitattributes` before history accumulates.
 - Mark each generated lockfile `merge=binary linguist-generated=true -diff`, so a 3-way merge cannot corrupt it and its diff stays collapsed.
-- Check upstream templates and dependency licenses for compatibility. Default to dual `LICENSE-APACHE` and `LICENSE-MIT` for Rust crates, and an MIT `LICENSE` otherwise.
+- Check upstream templates and dependency licenses for compatibility.
+- Default to dual `LICENSE-APACHE` and `LICENSE-MIT` for Rust crates, and an MIT `LICENSE` otherwise.
 - Use oxfmt to format TOML in the CLI and Zed. Keep Tombi only for linting.
 - Scope a secondary language's toolchain to the subdirectory that needs it.
 

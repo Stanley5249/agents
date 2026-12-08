@@ -22,7 +22,7 @@ Use Bun as the runtime and package manager. Ask before adding or using `node`. T
 - Lint plain JavaScript and TypeScript with type-aware oxlint. Add `oxlint` and `oxlint-tsgolint` to `devDependencies`, and set `typeAware`, `typeCheck`, and `denyWarnings` under `options` in `.oxlintrc.json`.
 - Lint a Svelte project with ESLint, `typescript-eslint`, and `eslint-plugin-svelte`, because the Svelte plugin's template rules run only in ESLint. Run ESLint with `--max-warnings 0`, and type-check with `svelte-check`, separate from formatting and tests.
 - Silence a lint with a `disable-next-line` comment that names the rule and gives the reason.
-- Format with oxfmt, which the `project-setup` skill covers.
+- Format with oxfmt, which the `project-config` skill covers.
 
 ## Justfile
 

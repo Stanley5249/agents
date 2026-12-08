@@ -9,31 +9,25 @@ Read the references relevant to the task and the `rust`, `python`, or `javascrip
 
 ## References
 
-- oxfmt, or formatting JavaScript, JSON, YAML, TOML, or Markdown: `references/oxfmt.md`.
-- Pixi: `references/pixi.md`.
-- Zed project settings: `references/zed.md`.
-- Agent configuration and instruction files: `references/coding-agents.md`.
-- README and Markdown documents: `references/docs.md`.
-- Changelogs and release notes: `references/release.md`.
+- [Git](references/git.md) when changing attributes or ignore rules.
+- [CI](references/ci.md) when creating or changing workflows.
+- [Licenses](references/licenses.md) when choosing or updating project licenses.
+- [oxfmt](references/oxfmt.md) when configuring or running the formatter.
+- [Pixi](references/pixi.md) when configuring Pixi environments or dependencies.
+- [Zed](references/zed.md) when changing editor settings.
+- [Coding agents](references/coding-agents.md) when configuring agents or instruction files.
+- [Releases](references/release.md) when preparing changelogs or release notes.
 
-## Project conventions
+## Documentation
 
-- Add `* text=auto eol=lf` to the root `.gitattributes` early in the project's history.
-- Mark each generated lockfile `merge=binary linguist-generated=true -diff` to prevent corruption during three-way merges and keep its diff collapsed.
-- Check upstream templates and dependency licenses for compatibility.
-- Default to dual `LICENSE-APACHE` and `LICENSE-MIT` for Rust crates, and an MIT `LICENSE` otherwise.
-- Keep a secondary language's toolchain confined to the subdirectory that needs it.
-
-## CI
-
-- Run the same checks locally and in CI.
-- Run check tools directly or through development recipes, whichever makes CI easier to read.
-- Run other project commands and scripts through their usual launcher.
-- Run independent checks as parallel jobs.
+- Start with minimal documents and expand them as needed. Get approval before writing extensive documentation.
+- Tailor the README to its audience and project type.
+- List prerequisites with links to their installation guides, such as `[uv](https://docs.astral.sh/uv/getting-started/installation/)`.
+- Document environment setup and common development commands for contributors.
+- Put supporting documents in `docs/` and avoid duplicating information maintained elsewhere.
+- Use relative links for repository files and stable links for external documentation.
+- Reference specific versions only when necessary. Prefer six-character commit hashes, such as a1b2c3, without backticks or explicit links.
 
 ## Migration
 
-- Audit the repository against these conventions and show the proposed changes. Let the user choose which changes to apply.
-- Work on a task branch.
-- Commit each accepted change separately, such as a formatter switch, the reformat it causes, and a new `.gitattributes`.
-- After changing line-ending rules, run `git add --renormalize .` and commit the result separately.
+When the user ask for audit or migrate the project configs, check against these conventions and show the proposed changes. Let the user choose which changes to apply.

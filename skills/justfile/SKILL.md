@@ -25,7 +25,6 @@ Keep defaults and validation in the tool's config, manifest, or script so direct
 
 - Reserve `fmt` for formatting. Have `fix` run `fmt` before applying linter fixes.
 - Make `check` the fast, non-interactive local gate. Check formatting with the same tools that `fmt` uses. Leave source files unchanged in `lint`, `typecheck`, `check`, and `test`. Treat lint warnings as errors when the tool supports it.
-- Run the same checks locally and in CI. Call the tools or existing recipes directly in CI. Do not maintain a second set of checks.
 - Use recipe dependencies instead of invoking `just` from a recipe. The exception is `just --fmt` for the justfile itself. Prefer native lists and mapped dependencies over shell loops for a fixed set of inputs. Opt in to unstable features when they help.
 - Use the package manager's plain runner for project tools. Use `uvx` or `bunx` only for tools the project does not declare. Do not stack command runners.
 - Use `[parallel]` for independent recipes that do not write the same files. Keep output quiet enough to read and retain failure details.

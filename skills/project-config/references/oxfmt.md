@@ -1,30 +1,32 @@
 # oxfmt
 
-Prefer [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) for JS, TS, Svelte, CSS, HTML, JSON, YAML, TOML, and Markdown. Svelte and Tailwind CSS plugins are built in.
+Prefer [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) for JavaScript, TypeScript, Svelte, CSS, HTML, JSON, YAML, TOML, and Markdown. Its Svelte and Tailwind CSS plugins are built in.
+
+- Use oxfmt to format TOML in the CLI and Zed. Keep Tombi only for linting.
 
 ## Install and run
 
-- In a project with a JS toolchain, add `oxfmt` to `devDependencies` and run `bun run oxfmt`, so the version is locked.
+- In a project with a JavaScript toolchain, add `oxfmt` to `devDependencies` to lock the version. Run it with `bun run oxfmt`.
 - Elsewhere, including Rust, Python, and documentation projects, run `bunx oxfmt`.
 - Add `--check` to validate without writing.
 
 ## Configuration
 
-Put the configuration in `.oxfmtrc.json` at the repository root. Point `$schema` at `./node_modules/oxfmt/configuration_schema.json` when the package is installed, because it matches the running version, and at `https://cdn.jsdelivr.net/npm/oxfmt/configuration_schema.json` otherwise.
+Put the configuration in `.oxfmtrc.json` at the repository root. When oxfmt is installed, set `$schema` to `./node_modules/oxfmt/configuration_schema.json` to match the installed version. Otherwise, use `https://cdn.jsdelivr.net/npm/oxfmt/configuration_schema.json`.
 
 Leave `printWidth` unset. Check the schema and set only options that differ from the defaults:
 
-- `svelte`: `{}` enables `.svelte` files and needs the `svelte` package.
-- `sortTailwindcss`: `{ "stylesheet": "src/app.css" }` sorts classes for Tailwind CSS v4.
-- `ignorePatterns`: gitignore-style globs rooted at the config's directory.
-- `proseWrap`: set `"never"`, which puts each Markdown paragraph and list item on one line, because `"always"` rewraps a whole paragraph after a one-word edit and the default `"preserve"` keeps hand-wrapping.
+- Set `svelte` to `{}` to enable `.svelte` files. Install the required `svelte` package.
+- Set `sortTailwindcss` to `{ "stylesheet": "src/app.css" }` to sort Tailwind CSS v4 classes.
+- Set `ignorePatterns` with gitignore-style patterns relative to the configuration directory.
+- Set `proseWrap` to `"never"` to keep each Markdown paragraph and list item on one line. `"always"` rewraps paragraphs even after one-word edits. The default, `"preserve"`, keeps manual line breaks.
 
 ## Ignores
 
-oxfmt already skips `node_modules` and reads `.gitignore` and `.prettierignore`. Put the rest in `ignorePatterns` instead of a `.prettierignore`, and ignore only these tracked files, because an ignored file is not formatted on save either:
+oxfmt skips `node_modules` and reads `.gitignore` and `.prettierignore`. Put additional exclusions in `ignorePatterns` rather than `.prettierignore`. Ignored files are also excluded from formatting on save. Exclude tracked files only in these cases:
 
-- Files that another formatter handles, because two formatters can try to write the same file in parallel.
-- Vendored files that must stay byte-identical to upstream, such as skills installed with `bunx skills add`.
+- Exclude files handled by another formatter to prevent both formatters from writing the same file at once.
+- Exclude vendored files that must match upstream byte for byte, such as skills installed with `bunx skills add`.
 
 ## Migration from Tombi formatting
 
@@ -34,14 +36,17 @@ oxfmt already skips `node_modules` and reads `.gitignore` and `.prettierignore`.
 
 ## Agent use
 
-- Fix formatting by running the formatter on the files `--check` lists, never by hand.
+- Fix formatting with the formatter on files reported by `--check`. Do not fix formatting by hand.
 - Format only the files you changed, such as `bunx oxfmt <file>...`, so unrelated files stay out of the diff.
-- Re-read a file after formatting it before editing it again.
+- Read a file again after formatting and before making further edits.
 
 ## Migration from Prettier
 
-- Start from a clean worktree where the Prettier check passes, run `bunx oxfmt --migrate=prettier`, and port `overrides` by hand.
-- Replace Prettier and its plugins, keeping `svelte` where needed, and update recipes, CI, agent instructions, and editor settings. Keep ESLint presets that disable conflicting formatting rules.
-- Format tracked files only, with `git ls-files -z | xargs -0 bun run oxfmt --no-error-on-unmatched-pattern`, or `bunx oxfmt` without a local dependency, and inspect every diff against the clean baseline. `objectWrap` keeps trial-expanded objects expanded.
+- Start from a clean worktree with a passing Prettier check. Run `bunx oxfmt --migrate=prettier` and convert `overrides` by hand.
+- Replace Prettier and its plugins, but keep `svelte` where needed.
+- Update recipes, CI, agent instructions, and editor settings.
+- Keep ESLint presets that disable conflicting formatting rules.
+- Format only tracked files with `git ls-files -z | xargs -0 bun run oxfmt --no-error-on-unmatched-pattern`. Without a local dependency, replace `bun run oxfmt` with `bunx oxfmt` in that command.
+- Inspect every diff against the clean baseline. `objectWrap` preserves expanded objects, including those expanded during experiments.
 - For a suspected oxfmt bug, ignore the file and draft an upstream issue for approval.
 - Commit the tooling as `build` and the reformat separately as `style`.

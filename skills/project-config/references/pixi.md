@@ -11,7 +11,7 @@ Read the [Pixi documentation](https://pixi.prefix.dev/) before changing Pixi con
 In a workspace that uses `pyproject.toml`:
 
 - Prefer the standard fields shared with uv, such as `dependencies` under `[project]` and `[dependency-groups]`.
-- Set the Python version with `requires-python` under `[project]`. Pixi uses it as the Python dependency.
+- Set the Python version with `requires-python` under `[project]`. Pixi uses that constraint for its Python dependency.
 - Keep only packages that require conda in `[tool.pixi.dependencies]`.
 - Add the `dev` dependency group to the default environment. Pixi installs the group's packages from PyPI.
 

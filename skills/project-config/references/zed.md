@@ -3,16 +3,16 @@
 ## Project settings
 
 - Global settings are at `%APPDATA%\Zed\settings.json`.
-- For lists such as `file_scan_exclusions`, use `"..."` before project entries to preserve inherited values, such as `"file_scan_exclusions": ["...", "**/node_modules"]`. Check each setting's [Zed documentation](https://zed.dev/docs/reference/all-settings) for marker support and behavior.
-- Set `language_servers` in each language block that needs an override, because per-language settings replace top-level settings.
-- In `language_servers`, `"..."` includes other registered servers. Keep explicit server priorities and `!server` exclusions from the defaults when needed, as [Zed's language-server documentation](https://zed.dev/docs/configuring-languages#working-with-language-servers) explains.
+- To preserve inherited list values, put `"..."` before project entries. For example, use `"file_scan_exclusions": ["...", "**/node_modules"]`. Check the [Zed settings documentation](https://zed.dev/docs/reference/all-settings) for each setting's marker support and behavior.
+- Set `language_servers` in each language block that needs an override. Per-language settings replace top-level settings.
+- In `language_servers`, `"..."` includes other registered servers. Preserve explicit server priorities and `!server` exclusions from the defaults where needed. See [Zed's language server documentation](https://zed.dev/docs/configuring-languages#working-with-language-servers).
 - Track `.zed/settings.json` for shared project tooling. Keep personal editor preferences in global settings.
 
 ## Formatting with oxfmt
 
-- With `"formatter": "auto"`, Zed uses bundled Prettier when allowed, or the first language server that can format the file otherwise.
+- With `"formatter": "auto"`, Zed uses bundled Prettier when allowed. Otherwise, Zed uses the first language server that can format the file.
 - Disable bundled Prettier and select `oxfmt` in each language block you add. Zed then uses `.oxfmtrc.json`.
-- Always include `languages.JSONC` because Zed treats `.zed/settings.json` as JSONC by default. Add the other language blocks as needed:
+- Always include `languages.JSONC` because Zed treats `.zed/settings.json` as JSONC by default. Add blocks for other languages as needed:
 
   ```json
   {
@@ -33,7 +33,9 @@
   }
   ```
 
-- For TOML, use an Oxc extension version that supports TOML formatting. Remove `!oxfmt` from `languages.TOML.language_servers` if present. Keep the Tombi language server if the project uses its diagnostics.
+- For TOML, use an Oxc extension version that supports TOML formatting.
+- Remove `!oxfmt` from `languages.TOML.language_servers` if present.
+- Keep the Tombi language server if the project uses its diagnostics.
 
 ## Linters
 

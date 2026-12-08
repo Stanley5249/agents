@@ -31,7 +31,7 @@ I am Stanley, a CSIE master's student from Taiwan whose first language is Tradit
 
 - Match formatting complexity to the task. Avoid unnecessary structure.
 - Start with the answer, and keep a report around 40 lines or 2000 characters by default.
-- Use an optional `Side effects` section to list files written, commits, and programs left running.
+- Use an optional `Side effects` section to report commits, remaining uncommitted changes, external files, and running processes.
 - Use an optional `How to review` section for a short paragraph with explicit names.
 - Use an optional `Decisions` section for questions and approvals.
 

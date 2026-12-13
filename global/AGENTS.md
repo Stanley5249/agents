@@ -85,8 +85,10 @@ Use Conventional Commits:
 These actions require explicit approval.
 
 - Install a tool other than the project's development tools. One-off `uvx` and `bunx` runs don't need approval. Show the reason and command first.
-- Take any remote action, such as a push, a merge, a PR, an issue, or a comment. Show the brief content or command first.
+- Make changes on external services, such as pushing commits, merging a PR, editing an issue, or posting a comment. Show the proposed command or a brief summary first.
 - Create a worktree with an estimated 1 GB or more of compilation artifacts, such as in C or Rust projects. Virtual environments are allowed, such as in Python and JS projects.
+
+Treat work in an SSH workspace the same as local work.
 
 ## Common mistakes
 

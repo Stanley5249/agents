@@ -17,13 +17,19 @@ description: Use when writing, reviewing, or setting up JavaScript, TypeScript, 
 
 ## Lint and type checking
 
-- Use type-aware Oxlint for JavaScript and TypeScript.
+Suppress individual lint rules with `disable-next-line` and a reason.
+
+### JavaScript and TypeScript without Svelte
+
+- Use type-aware Oxlint.
 - Add `oxlint` and `oxlint-tsgolint` to `devDependencies`.
 - Enable `typeAware`, `typeCheck`, and `denyWarnings` under `options` in `.oxlintrc.json`.
-- For Svelte, use ESLint with `typescript-eslint` and `eslint-plugin-svelte`.
+
+### Svelte
+
+- Use ESLint with `typescript-eslint` and `eslint-plugin-svelte`.
 - Run ESLint with `--max-warnings 0`.
 - Type-check Svelte projects with `svelte-check`.
-- Suppress individual lint rules with `disable-next-line` and a reason.
 
 ## Justfile
 

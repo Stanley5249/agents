@@ -9,4 +9,6 @@
 
 ## Migration
 
-- Merge a project's `CLAUDE.md` into `AGENTS.md` and delete `CLAUDE.md`. Claude Code reads `AGENTS.md` when no `CLAUDE.md` exists. For contributors whose Claude Code version cannot read `AGENTS.md` directly, keep a `CLAUDE.md` that only imports `@AGENTS.md`.
+- Merge project instructions from `CLAUDE.md` into `AGENTS.md`.
+- Remove `CLAUDE.md` when Claude Code reads `AGENTS.md` directly.
+- Otherwise, keep only `@AGENTS.md` in `CLAUDE.md`.

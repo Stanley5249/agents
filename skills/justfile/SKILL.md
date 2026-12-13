@@ -54,11 +54,18 @@ Keep defaults and validation in the tool's config, manifest, or script so direct
 - Call tools directly from scripts.
 - Check the file with `just --fmt --check` and use `just --list` to verify its public entry points.
 
-## Arguments and environment
+## Arguments
 
-- Let scripts parse complex arguments. `{{ args }}` loses argument boundaries. For a simple recipe option, use a named `[arg(...)]` with a default rather than a positional option.
-- Omit `*args` unless a private helper or a simple pass-through needs it. Keep aggregate recipes free of parameters. Run a variadic recipe on its own because it can consume later recipe names. Avoid `positional-arguments`, `quote(args)`, and `-CommandWithArgs`.
+- Let the CLI parse complex arguments.
+- Use `[arg(...)]` with a default for simple named options.
+- Reserve `*args` for private helpers and simple pass-through recipes. `{{ args }}` can lose argument boundaries.
+- Keep aggregate recipes free of parameters.
+- Run variadic recipes separately because they can consume subsequent recipe names.
 - Double-quote scalar substitutions such as `"{{ parameter }}"` for PowerShell and `sh`.
+- Migrate recipes that rely on `positional-arguments`, `quote(args)`, or `-CommandWithArgs` to direct CLI calls.
+
+## Environment
+
 - Use `[env]` for values that should override the shell on every run and `[working-directory]` instead of `cd`. Use a dotenv file or launcher for more involved setup.
 - Use `[windows]` and `[unix]` for platform-specific recipes. Select PowerShell explicitly for Windows recipes that need it.
 - Use `[confirm("...")]` for irreversible work only when the underlying tool does not already ask. Do not prompt from `check` or `ci`.

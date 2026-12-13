@@ -30,7 +30,8 @@ Keep defaults and validation in the tool's config, manifest, or script so direct
 
 - Reserve `fmt` for formatting.
 - Run `fmt` before applying linter fixes in `fix`.
-- Keep `check` fast and non-interactive.
+- Keep `check` fast.
+- Keep `check` and `ci` non-interactive.
 - Check formatting with the same tools used by `fmt`.
 - Leave source files unchanged in `lint`, `typecheck`, `check`, and `test`.
 - Treat lint warnings as errors when supported.
@@ -52,6 +53,7 @@ Keep defaults and validation in the tool's config, manifest, or script so direct
 - Pass output flags such as `--quiet` and `--output-format=concise` in recipes.
 - Move multi-line shell logic into scripts.
 - Call tools directly from scripts.
+- Use `[confirm("...")]` for irreversible operations unless the tool already asks for confirmation.
 - Check the file with `just --fmt --check` and use `just --list` to verify its public entry points.
 
 ## Arguments
@@ -66,9 +68,10 @@ Keep defaults and validation in the tool's config, manifest, or script so direct
 
 ## Environment
 
-- Use `[env]` for values that should override the shell on every run and `[working-directory]` instead of `cd`. Use a dotenv file or launcher for more involved setup.
-- Use `[windows]` and `[unix]` for platform-specific recipes. Select PowerShell explicitly for Windows recipes that need it.
-- Use `[confirm("...")]` for irreversible work only when the underlying tool does not already ask. Do not prompt from `check` or `ci`.
+- Use `[env]` to override shell variables.
+- Use `[working-directory]` instead of `cd`.
+- Use `[windows]` and `[unix]` for platform-specific recipes.
+- Select PowerShell explicitly when Windows recipes require it.
 
 ## Examples
 

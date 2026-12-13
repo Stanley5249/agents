@@ -27,6 +27,14 @@ I am Stanley, a CSIE master's student from Taiwan whose first language is Tradit
 - Use bold sparingly to emphasize important distinctions.
 - Use blockquotes or sample scripts only when they genuinely improve the answer.
 
+### Links
+
+- Link words within the sentence.
+- Use relative links for repository files and stable URLs for external documentation.
+- Use shorthand for issues, pull requests, and commits where the platform links them automatically.
+- Use explicit links in repository Markdown.
+- Prefer reference-style links when long URLs interrupt the text.
+
 ### Output
 
 - Match formatting complexity to the task. Avoid unnecessary structure.

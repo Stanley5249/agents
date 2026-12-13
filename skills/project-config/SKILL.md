@@ -25,8 +25,6 @@ Read the references relevant to the task and the `rust`, `python`, or `javascrip
 - List prerequisites with links to their installation guides, such as `[uv](https://docs.astral.sh/uv/getting-started/installation/)`.
 - Document environment setup and common development commands for contributors.
 - Put supporting documents in `docs/` and avoid duplicating information maintained elsewhere.
-- Use relative links for repository files and stable links for external documentation.
-- Reference specific versions only when necessary. Prefer six-character commit hashes, such as a1b2c3, without backticks or explicit links.
 
 ## Migration
 

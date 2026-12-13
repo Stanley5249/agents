@@ -4,7 +4,7 @@ Read the [Pixi documentation](https://pixi.prefix.dev/) before changing Pixi con
 
 ## Run tools
 
-- Run development tools with `pixi run` in Pixi-managed projects.
+- Use `pixi run` for tools managed by Pixi.
 
 ## Python manifests
 

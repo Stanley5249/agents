@@ -18,11 +18,17 @@ Read the references relevant to the task and the `rust`, `python`, or `javascrip
 - [Coding agents](references/coding-agents.md) when configuring agents or instruction files.
 - [Releases](references/release.md) when preparing changelogs or release notes.
 
+## Development tools
+
+- Declare tools in the project manifest when they need the project environment or a shared version.
+- Otherwise, use the latest release through a global installation, `bunx`, or `uvx`.
+
 ## Documentation
 
 - Start with minimal documents and expand them as needed. Get approval before writing extensive documentation.
 - Tailor the README to its audience and project type.
-- List prerequisites with links to their installation guides, such as `[uv](https://docs.astral.sh/uv/getting-started/installation/)`.
+- List prerequisites in the README or contributor guide.
+- Include installation commands or links to installation guides, such as `[uv](https://docs.astral.sh/uv/getting-started/installation/)`.
 - Document environment setup and common development commands for contributors.
 - Put supporting documents in `docs/` and avoid duplicating information maintained elsewhere.
 

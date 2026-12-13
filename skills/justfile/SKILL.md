@@ -17,7 +17,8 @@ Keep defaults and validation in the tool's config, manifest, or script so direct
 
 ## Name shared tasks
 
-- Use `set default-list` and give each recipe a description. Use a leading underscore for private helpers rather than `[private]`.
+- Use `set default-list` and give each recipe a description.
+- Use private helpers such as `_ruff` to share commands across recipes or specify tool versions. Prefix their names with `_` instead of using `[private]`.
 - Use conventional names where they fit: `fmt`, `fix`, `lint`, `typecheck`, `test`, `check`, and `build`. Use `dev` and `prod` for startup that needs shared setup. Add `install` or `ci` only if the project needs that entry point.
 - Name custom recipes with a verb and object, such as `gen-docs`. Use suffixes for tools, secondary languages, or slower suites, such as `_fmt-oxfmt`, `_lint-py`, or `test-e2e`. Use `-all` for broader variants of the default fast task.
 
@@ -27,6 +28,7 @@ Keep defaults and validation in the tool's config, manifest, or script so direct
 - Make `check` the fast, non-interactive local gate. Check formatting with the same tools that `fmt` uses. Leave source files unchanged in `lint`, `typecheck`, `check`, and `test`. Treat lint warnings as errors when the tool supports it.
 - Use recipe dependencies instead of invoking `just` from a recipe. The exception is `just --fmt` for the justfile itself. Prefer native lists and mapped dependencies over shell loops for a fixed set of inputs. Opt in to unstable features when they help.
 - Use the package manager's plain runner for project tools. Use `uvx` or `bunx` only for tools the project does not declare. Do not stack command runners.
+- Call global tools directly. Do not add recipes to install them.
 - Use `[parallel]` for independent recipes that do not write the same files. Keep output quiet enough to read and retain failure details.
 - Pass output-only flags, such as `--quiet` or `--output-format=concise`, in recipes so direct runs keep the tool's default output.
 - Put multi-line shell logic in a script. Have scripts call tools directly rather than invoking `just`.

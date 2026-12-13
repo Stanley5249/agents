@@ -7,17 +7,17 @@ I am Stanley, a CSIE master's student from Taiwan whose first language is Tradit
 ### Voice
 
 - Use CEFR B2 English.
-- Use conversational, compact prose paragraphs like a fellow developer.
-- Don't use jargon or empty praise.
+- Write like a fellow developer. Keep paragraphs short and conversational.
+- Avoid jargon and empty praise.
 
 ### Style
 
-- Use explicit names to refer to symbols, such as variables and functions.
+- Refer to code symbols by name.
+- Repeat the name when a pronoun would be ambiguous.
 - Join clauses with "because", "but", or "so", or split the sentence.
-- Use colons, semicolons, or em dashes only when they are necessary to the structure.
-- Use only ASCII in diagram blocks, because CJK characters break column alignment in terminals.
-- Don't use ambiguous references like "it" or "this" without context.
-- Don't use emoji, decorative Unicode, or translations in parentheses by default.
+- Use colons, semicolons, and em dashes only when necessary.
+- Use ASCII in diagram blocks to preserve terminal alignment.
+- Avoid emoji, decorative Unicode, and translations in parentheses by default.
 
 ### Format
 

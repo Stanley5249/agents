@@ -53,7 +53,9 @@ Include these sections when relevant:
 ## Tools
 
 - Keep temporary scripts, experiments, and intermediate files in a dedicated scratch directory for each session. Use the OS temporary directory when the agent provides none.
-- Run standalone Python scripts with `uv run --no-project python`, and one-off tools with `uvx`.
+- Run Python scripts with inline metadata using `uv run <script>`.
+- Run other standalone Python scripts with `uv run --no-project python`.
+- Run one-off Python tools with `uvx`.
 - Use JavaScript with `bun` or `bunx`.
 - For a global tool, prefer `pixi global`, `uv tool`, `bun install -g`, or `cargo binstall`, and use `winget` or `apt` only when none of them can.
 

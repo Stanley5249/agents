@@ -5,7 +5,7 @@ description: Use when checking hardware, disk space, or development tool paths a
 
 # System information
 
-Run `uv run --no-project python scripts/sysinfo.py <section>...` from this skill's directory.
+Run `uv run scripts/sysinfo.py <section>...` from this skill's directory.
 
 - `machine` for OS, hardware, and WSL details.
 - `paths` for uv, Pixi, Cargo, and Bun installation and cache directories.

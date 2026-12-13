@@ -351,8 +351,8 @@ def main() -> None:
         epilog=(
             f"sections:\n{sections}\n\n"
             "examples:\n"
-            "  uv run --no-project python scripts/sysinfo.py machine\n"
-            "  uv run --no-project python scripts/sysinfo.py paths disk"
+            "  uv run scripts/sysinfo.py machine\n"
+            "  uv run scripts/sysinfo.py paths disk"
         ),
     )
     parser.add_argument(

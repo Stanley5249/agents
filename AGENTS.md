@@ -36,4 +36,3 @@ Before proposing or applying changes:
 - Review your changes against the conventions.
 - Check related rules for duplicates and remove them.
 - Ask the user which rule to follow if two rules conflict and neither takes precedence.
-- Use `/unslop` if available.

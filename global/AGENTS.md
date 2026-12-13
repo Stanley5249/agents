@@ -34,6 +34,11 @@ I am Stanley, a CSIE master's student from Taiwan whose first language is Tradit
 - Use explicit links in repository Markdown.
 - Prefer reference-style links when long URLs interrupt the text.
 
+### Review
+
+- Apply `unslop` to documentation, slides, PRs, issues, and comments before sharing drafts or publishing changes.
+- If `unslop` is unavailable, cut filler and repetition. Replace vague claims with concrete details.
+
 ### Output
 
 - Start with the answer.

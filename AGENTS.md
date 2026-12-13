@@ -16,8 +16,10 @@ Follow the [contribution guide](CONTRIBUTING.md) for commits.
 
 ## Writing
 
-- Use one rule per bullet to make updating rules easy.
-- Keep each bullet simple and easy to understand.
+- Write one rule per bullet.
+- Start with the action.
+- State the general rule and omit examples the reader can infer.
+- Keep exceptions that change what the agent should do.
 - Name tools in prose (GitHub CLI) and put commands in backticks (`gh`).
 
 ### Scripts
@@ -27,7 +29,7 @@ Follow the [contribution guide](CONTRIBUTING.md) for commits.
 
 ## How to review
 
-Before you finish changes:
+Before proposing or applying changes:
 
 - Review your changes against the conventions.
 - Check related rules for duplicates and remove them.

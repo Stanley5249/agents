@@ -16,7 +16,7 @@ Shared instructions and skills for Claude Code, Codex, and Pi.
 On Windows, enable Developer Mode or run the command from an elevated shell to create symlinks.
 
 ```bash
-uv run scripts/link.py
+uv run --no-project python scripts/link.py
 ```
 
 The script creates these files:

@@ -5,7 +5,17 @@ description: Python project conventions for coding, pyproject, uv, ruff, and pyr
 
 # Python
 
-## Projects
+## Project setup
+
+Use uv by default. Follow the [Pixi conventions](../project-config/references/pixi.md) for Pixi projects.
+
+### uv
+
+- Start new projects with `uv init --bare`.
+- Add `--package` for packaged projects.
+- Pin the development Python version with `uv python pin <major.minor>` and commit `.python-version`.
+
+## Dependencies
 
 - Look up the latest version before editing a version constraint, or let `uv` edit it. The versions below are examples.
 
@@ -14,11 +24,6 @@ description: Python project conventions for coding, pyproject, uv, ruff, and pyr
 # Allow updates below the next major version, or below the next minor one before 1.0.
 dependencies = ["foo>=1.2.3,<2", "bar>=0.4.1,<0.5"]
 
-# Prefer `uv_build`.
-[build-system]
-requires = ["uv_build>=0.9.0,<0.10"]
-build-backend = "uv_build"
-
 [dependency-groups]
 # Use the dev group for tests, formatters, and type checkers.
 dev = ["pytest", "ruff", "pyrefly"]
@@ -26,14 +31,10 @@ dev = ["pytest", "ruff", "pyrefly"]
 
 ## Tools
 
-- Run tools with `uv run` in uv-managed projects.
 - Use the `ruff` formatter and linter, starting with all rules, Google-style docstrings, and LF output.
 - Use the `pyrefly` type checker, starting with the strict preset.
 
 ```toml
-[tool.uv]
-package = false
-
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = [
@@ -52,37 +53,21 @@ preset = "strict"
 
 ## Quality
 
-- Use the latest syntax that the version in `.python-version` or `requires-python` supports.
+- Use the latest syntax supported by the project's minimum Python version.
 - Avoid `from __future__` imports.
 - Don't edit `sys.path`; make the code a project.
-- Use a `src` layout with a `tests` directory.
+- Use a `src` layout for packages and put tests in `tests/`.
 - Default to `argparse` for CLIs and scripts instead of reading `sys.argv`.
 
-## Others
+## Lockfile
 
-- In `.gitattributes`, configure `uv.lock`:
+Configure `uv.lock` in `.gitattributes`:
 
 ```gitattributes
 uv.lock merge=binary linguist-language=TOML linguist-generated=true -diff
 ```
 
-- An example justfile. Don't pass `--locked`. Use `uv run` in projects and `uvx <tool>@latest` elsewhere, and configure tools in the manifest rather than with flags, except output-only flags:
+## Justfile
 
-```just
-fmt:
-    uv run ruff format
-
-check: _check-format lint typecheck test
-
-_check-format:
-    uv run ruff --quiet format --check
-
-lint:
-    uv run ruff --quiet check --output-format=concise
-
-typecheck:
-    uv run pyrefly check --progress-bar=no --output-format=min-text
-
-test:
-    uv run pytest --quiet
-```
+- Run project tools with `uv run` without `--locked`.
+- Use `uvx <tool>@latest` for one-off tools.

@@ -18,7 +18,9 @@ Follow the [contribution guide](CONTRIBUTING.md) for commits.
 
 - Write one rule per bullet.
 - Start with the action.
-- State the general rule and omit examples the reader can infer.
+- State the general rule.
+- Use short inline examples when they show a convention more clearly than prose.
+- Choose familiar examples that require no extra domain knowledge.
 - Keep exceptions that change what the agent should do.
 - Name tools in prose (GitHub CLI) and put commands in backticks (`gh`).
 

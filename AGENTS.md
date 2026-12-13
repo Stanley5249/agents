@@ -13,6 +13,8 @@ Follow the [contribution guide](CONTRIBUTING.md) for commits.
 
 - Descriptions should say when to load each skill.
 - Use relative paths for references and scripts.
+- Record the upstream commit in `metadata.repository` for adapted skills.
+- Preserve upstream instructions unless a local requirement calls for a change.
 
 ## Writing
 

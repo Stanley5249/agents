@@ -26,11 +26,19 @@ Keep defaults and validation in the tool's config, manifest, or script so direct
 - Use suffixes for tools, languages, or test suites, such as `_fmt-rust`, `lint-js`, or `test-e2e`.
 - Use `-all` for broader variants of a default task, such as `check-all`.
 
-## Compose and check recipes
+## Formatting and checks
+
+- Reserve `fmt` for formatting.
+- Run `fmt` before applying linter fixes in `fix`.
+- Keep `check` fast and non-interactive.
+- Check formatting with the same tools used by `fmt`.
+- Leave source files unchanged in `lint`, `typecheck`, `check`, and `test`.
+- Treat lint warnings as errors when supported.
+- Use `ci` for the full set of checks, including slower tests.
+
+## Compose recipes
 
 - Extract a private helper when recipes share a command or need to pin a tool version.
-- Reserve `fmt` for formatting. Have `fix` run `fmt` before applying linter fixes.
-- Make `check` the fast, non-interactive local gate. Check formatting with the same tools that `fmt` uses. Leave source files unchanged in `lint`, `typecheck`, `check`, and `test`. Treat lint warnings as errors when the tool supports it.
 - Use recipe dependencies instead of invoking `just` from a recipe. The exception is `just --fmt` for the justfile itself. Prefer native lists and mapped dependencies over shell loops for a fixed set of inputs. Opt in to unstable features when they help.
 - Use the package manager's plain runner for project tools. Use `uvx` or `bunx` only for tools the project does not declare. Do not stack command runners.
 - Call global tools directly. Do not add recipes to install them.

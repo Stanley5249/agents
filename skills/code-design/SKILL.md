@@ -33,3 +33,5 @@ description: Use when designing, implementing, reviewing, or refactoring code in
 - Test each rule where the decision is made.
 - Separate decision logic from I/O.
 - Wait for explicit events in tests instead of using fixed delays.
+- Review tests for duplication when they exceed the implementation in length.
+- Consolidate cases that differ only in inputs and expected outputs using parameterized tests.

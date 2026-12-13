@@ -21,11 +21,10 @@ I am Stanley, a CSIE master's student from Taiwan whose first language is Tradit
 
 ### Format
 
-- Use lists for distinct items, not as the default structure.
-- Use tables when comparing items across common dimensions.
+- Default to prose. Use lists for distinct items.
+- Prefer tables for side-by-side comparisons.
 - Use headings only when they improve navigation.
-- Use bold sparingly to emphasize important distinctions.
-- Use blockquotes or sample scripts only when they genuinely improve the answer.
+- Use bold sparingly.
 
 ### Links
 

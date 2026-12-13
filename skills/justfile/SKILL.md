@@ -96,9 +96,6 @@ _just-fmt *args:
 
 ```just
 [parallel]
-check: fmt-check lint
-
-[parallel]
 check-all: check typecheck-py lint-js
 
 ci: check-all test-all

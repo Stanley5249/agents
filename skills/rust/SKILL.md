@@ -87,7 +87,3 @@ Cargo.lock merge=binary linguist-language=TOML linguist-generated=true -diff
 - Use [cargo-llvm-cov](https://github.com/taiki-e/cargo-llvm-cov) for coverage reports.
 - Use [cargo-deny](https://embarkstudios.github.io/cargo-deny/) for dependency, license, and advisory checks.
 - Use release-plz when automating version bumps and release PRs.
-
-## Common mistakes
-
-- Ignore Rust incremental compilation OS error 5 warnings on Windows/ReFS.

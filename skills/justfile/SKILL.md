@@ -45,27 +45,59 @@ Keep defaults and validation in the tool's config, manifest, or script so direct
 
 ## Examples
 
-### Format and check
+### Share formatters between recipes
 
 ```just
-set default-list
-
-# Format source files and the justfile.
-fmt:
-    bun run oxfmt
-    just --fmt
-
-# Check formatting and lint without changing files.
 [parallel]
-check: _check-format lint
+fmt: _oxfmt _just-fmt
 
-# Treat lint warnings as errors.
-lint:
-    bun run oxlint --deny-warnings
+[parallel]
+check: (_oxfmt "--check") (_just-fmt "--check")
 
-_check-format:
-    bun run oxfmt --check
-    just --fmt --check
+_oxfmt *args:
+    bunx oxfmt@latest {{ args }}
+
+_just-fmt *args:
+    just --fmt {{ args }}
+```
+
+### Extend the default checks
+
+```just
+[parallel]
+check: fmt-check lint
+
+[parallel]
+check-all: check typecheck-py lint-js
+
+ci: check-all test-all
+```
+
+### Pass arguments to one test suite
+
+```just
+test: test-targets test-docs
+
+test-targets *args:
+    cargo nextest run --workspace --all-targets {{ args }}
+
+test-docs:
+    cargo test --workspace --doc
+```
+
+### Build each document in a list
+
+```just
+set unstable
+set lists
+
+documents := ["guide.typ", "report.typ"]
+
+build doc:
+    typst compile "{{ doc }}"
+
+[parallel]
+build-all: *(build *documents)
 ```
 
 ### Start an app that needs shared setup

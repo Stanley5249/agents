@@ -7,12 +7,14 @@ disable-model-invocation: true
 
 # Feedback loop
 
-Reviewers read and report. You verify findings and make corrections.
+Reviewers report findings. You verify them and make corrections.
 
-- Prefer native subagent or delegation tools. Ask which reviewer to use if the user has not specified one.
-- Default to at most three rounds with a fresh reviewer each round.
-- Give reviewers the current work, review scope, and relevant user decisions.
-- Focus on actionable issues with realistic consequences. Review to converge, not to expand scope.
-- Verify findings before applying corrections.
-- Revise, verify, and commit locally as appropriate without asking between rounds. Follow existing approval rules for remote actions.
-- Stop early when no actionable findings remain. Report applied corrections, unresolved issues, and verification gaps.
+- Use native delegation tools when available.
+- Ask which reviewer to use if the user has not specified one.
+- Run up to three rounds by default, with a fresh reviewer each round.
+- Give reviewers the current work, scope, and relevant user decisions.
+- Request actionable findings with concrete consequences.
+- Verify each finding before making changes.
+- Apply fixes, run checks, and commit locally as appropriate without asking between rounds.
+- Stop when no actionable findings remain.
+- Report fixes, unresolved issues, and verification gaps.

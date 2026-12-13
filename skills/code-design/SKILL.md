@@ -1,6 +1,6 @@
 ---
 name: code-design
-description: Use when designing, implementing, reviewing, or refactoring code involving state, resources, error handling, file organization, or test synchronization.
+description: Use when designing, implementing, reviewing, or refactoring code involving state, resources, subprocesses, error handling, file organization, or test synchronization.
 ---
 
 # Code design
@@ -20,6 +20,7 @@ description: Use when designing, implementing, reviewing, or refactoring code in
 
 - Give each resource one owner responsible for its lifecycle.
 - Define cleanup once and run it on every exit, including cancellation.
+- When cancellation must stop multiple processes, manage them as a process group or Windows job object.
 - Log errors where they are handled.
 - Explain why an error can be ignored.
 

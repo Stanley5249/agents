@@ -44,7 +44,8 @@ Keep defaults and validation in the tool's config, manifest, or script so direct
 - Opt in to unstable features when they help.
 - Run project tools through their package manager, such as `uv run` or `bun run`.
 - Reserve `uvx` and `bunx` for undeclared tools.
-- Do not stack command runners.
+- Use one package runner per command, such as `uv run ruff` instead of `pixi run uv run ruff`.
+- Reuse existing Pixi tasks or package scripts to avoid duplicating commands.
 - Call global tools directly. Do not add recipes to install them.
 - Use `[parallel]` for independent recipes that do not write the same files.
 - Keep recipe output quiet while preserving failure details.

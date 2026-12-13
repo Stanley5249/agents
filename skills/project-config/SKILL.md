@@ -5,7 +5,7 @@ description: Use when setting up or maintaining a project's development tools, r
 
 # Project configuration
 
-Read the references relevant to the task and the `rust`, `python`, or `javascript` skill for each language in the project.
+Read only the references and language skills relevant to the task.
 
 ## References
 
@@ -32,6 +32,7 @@ Read the references relevant to the task and the `rust`, `python`, or `javascrip
 - Document environment setup and common development commands for contributors.
 - Put supporting documents in `docs/` and avoid duplicating information maintained elsewhere.
 
-## Migration
+## Audits and migrations
 
-When the user ask for audit or migrate the project configs, check against these conventions and show the proposed changes. Let the user choose which changes to apply.
+- Compare the project's configuration against these conventions.
+- Show the proposed changes and let the user choose which to apply.

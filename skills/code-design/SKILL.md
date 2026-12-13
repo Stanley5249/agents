@@ -1,11 +1,15 @@
 ---
 name: code-design
-description: Design conventions for state, resource ownership, cleanup, lint suppression, file size, and test synchronization. Use when planning, writing, or reviewing a new module, a lifecycle, a background job, or a refactor.
+description: Use when designing, implementing, reviewing, or refactoring code involving state, resources, error handling, file organization, or test synchronization.
 ---
 
 # Code design
 
-- Files around 400 lines are a review signal, not a cap. Split along a concept boundary only when the current change already edits the file.
+## File size
+
+- Aim for 400 lines or fewer per file to keep files easy to navigate.
+- Keep related code together when splitting would make it harder to follow.
+- Limit file splits to files already involved in the change.
 
 ## State
 
@@ -21,9 +25,11 @@ description: Design conventions for state, resource ownership, cleanup, lint sup
 
 ## Lints
 
-- Silence a lint at the narrowest scope with a reason. Turn a lint off project-wide only in the lint config, with a comment.
+- Suppress a lint at the narrowest scope and explain why.
+- Disable project-wide rules in the linter configuration.
 
 ## Tests
 
-- Test a rule at the layer that decides it. Keep decision logic apart from I/O and test it with plain inputs and outputs.
-- Synchronize a test on an explicit event, such as a message, a channel end, or a virtual clock, instead of a fixed wait, because a wait fails on a slow machine and hides late events.
+- Test each rule where the decision is made.
+- Separate decision logic from I/O.
+- Wait for explicit events in tests instead of using fixed delays.

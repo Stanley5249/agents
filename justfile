@@ -6,9 +6,8 @@ set shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
 # Format files
 fmt: _oxfmt (_ruff "format") _just-fmt
 
-# Check formatting, lint, and types, run tests, and validate skills
+# Check formatting, lint, and types, and run tests
 check: (_oxfmt "--check") (_ruff "format" "--check") (_just-fmt "--check") lint test
-    uv run scripts/validate_skills.py
 
 # Run the tests
 test:

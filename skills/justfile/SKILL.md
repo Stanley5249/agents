@@ -9,11 +9,12 @@ Before writing or changing a recipe, read the [Just repository README](https://g
 
 ## Decide whether to add a recipe
 
-Run scripts and app commands through their usual launcher, such as Bun, uv, or Pixi. Document the direct command instead of giving it a recipe name. Let a maintenance script parse its own flags and ask before deleting data.
-
-Keep shared development tasks such as `fmt`, `check`, and `test`. A conventional name helps contributors find the same task across projects even when it runs one tool. Add a custom recipe if it combines steps or sets required environment variables. Skip the justfile if the project has no shared development tasks.
-
-Keep defaults and validation in the tool's config, manifest, or script so direct calls behave the same as recipes.
+- Keep conventional development tasks such as `fmt`, `check`, and `test`, even when they run a single tool.
+- Add custom recipes for tasks that combine steps or require shared setup.
+- Document direct commands for standalone scripts and applications.
+- Keep defaults and validation in the tool's configuration or script.
+- Let maintenance scripts ask for confirmation before deleting data.
+- Skip the justfile if the project has no shared development tasks.
 
 ## Name shared tasks
 

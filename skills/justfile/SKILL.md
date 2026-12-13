@@ -18,12 +18,17 @@ Keep defaults and validation in the tool's config, manifest, or script so direct
 ## Name shared tasks
 
 - Use `set default-list` and give each recipe a description.
-- Use private helpers such as `_ruff` to share commands across recipes or specify tool versions. Prefix their names with `_` instead of using `[private]`.
-- Use conventional names where they fit: `fmt`, `fix`, `lint`, `typecheck`, `test`, `check`, and `build`. Use `dev` and `prod` for startup that needs shared setup. Add `install` or `ci` only if the project needs that entry point.
-- Name custom recipes with a verb and object, such as `gen-docs`. Use suffixes for tools, secondary languages, or slower suites, such as `_fmt-oxfmt`, `_lint-py`, or `test-e2e`. Use `-all` for broader variants of the default fast task.
+- Use conventional names such as `fmt`, `fix`, `lint`, `typecheck`, `test`, `check`, and `build`.
+- Use `dev` and `prod` for startup that requires shared setup.
+- Name custom recipes with a verb and object, such as `gen-docs`.
+- Prefix private helpers with `_` instead of using `[private]`.
+- Name shared tool helpers after the tool, such as `_ruff`, `_oxfmt`, or `_just-fmt`.
+- Use suffixes for tools, languages, or test suites, such as `_fmt-rust`, `lint-js`, or `test-e2e`.
+- Use `-all` for broader variants of a default task, such as `check-all`.
 
 ## Compose and check recipes
 
+- Extract a private helper when recipes share a command or need to pin a tool version.
 - Reserve `fmt` for formatting. Have `fix` run `fmt` before applying linter fixes.
 - Make `check` the fast, non-interactive local gate. Check formatting with the same tools that `fmt` uses. Leave source files unchanged in `lint`, `typecheck`, `check`, and `test`. Treat lint warnings as errors when the tool supports it.
 - Use recipe dependencies instead of invoking `just` from a recipe. The exception is `just --fmt` for the justfile itself. Prefer native lists and mapped dependencies over shell loops for a fixed set of inputs. Opt in to unstable features when they help.

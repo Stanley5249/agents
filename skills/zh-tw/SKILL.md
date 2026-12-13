@@ -1,6 +1,6 @@
 ---
 name: zh-tw
-description: 使用台灣中文對話、翻譯與寫作。
+description: 使用台灣中文回覆、翻譯與寫作。未提供參數時，翻譯上一則回覆。
 disable-model-invocation: true
 ---
 

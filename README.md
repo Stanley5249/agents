@@ -19,6 +19,17 @@ On Windows, enable Developer Mode or run the command from an elevated shell to c
 uv run scripts/link.py
 ```
 
+The script creates these files:
+
+| File                    | Content                          |
+| ----------------------- | -------------------------------- |
+| `~/.agents/AGENTS.md`   | Link to `global/AGENTS.md`.      |
+| `~/.codex/AGENTS.md`    | Link to `~/.agents/AGENTS.md`.   |
+| `~/.pi/agent/AGENTS.md` | Link to `~/.agents/AGENTS.md`.   |
+| `~/.claude/CLAUDE.md`   | The line `@~/.agents/AGENTS.md`. |
+
+Codex and Pi don't read `~/.agents/AGENTS.md`, so they need their own links. The script skips a file that already exists. To give one agent its own instructions, replace its link with a file.
+
 3. Add skills.
 
 Run [Vercel Skills](https://github.com/vercel-labs/skills) and choose which skills to install.

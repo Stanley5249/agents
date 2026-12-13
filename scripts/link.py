@@ -1,7 +1,10 @@
-"""Link ~/.agents/AGENTS.md to the global instructions of this repository.
+"""Link the global instructions of this repository into each agent's home.
 
-Creates ~/.claude/CLAUDE.md with the import if the file is missing.
-Existing instructions are left alone.
+~/.agents/AGENTS.md links to global/AGENTS.md. Codex and Pi read their own
+files, so ~/.codex/AGENTS.md and ~/.pi/agent/AGENTS.md link to
+~/.agents/AGENTS.md. Claude Code gets ~/.claude/CLAUDE.md with an import line.
+An existing file that is not the expected link is left alone, so an agent can
+keep its own instructions.
 """
 
 from pathlib import Path
@@ -32,7 +35,10 @@ def claude_import(path: Path) -> str:
 
 def main() -> None:
     home = Path.home()
-    print(link(home / ".agents" / "AGENTS.md", REPO / "global" / "AGENTS.md"))
+    shared = home / ".agents" / "AGENTS.md"
+    print(link(shared, REPO / "global" / "AGENTS.md"))
+    print(link(home / ".codex" / "AGENTS.md", shared))
+    print(link(home / ".pi" / "agent" / "AGENTS.md", shared))
     print(claude_import(home / ".claude" / "CLAUDE.md"))
 
 

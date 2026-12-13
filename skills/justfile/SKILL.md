@@ -39,13 +39,18 @@ Keep defaults and validation in the tool's config, manifest, or script so direct
 ## Compose recipes
 
 - Extract a private helper when recipes share a command or need to pin a tool version.
-- Use recipe dependencies instead of invoking `just` from a recipe. The exception is `just --fmt` for the justfile itself. Prefer native lists and mapped dependencies over shell loops for a fixed set of inputs. Opt in to unstable features when they help.
-- Use the package manager's plain runner for project tools. Use `uvx` or `bunx` only for tools the project does not declare. Do not stack command runners.
+- Use recipe dependencies instead of calling `just` recursively, except for `just --fmt`.
+- Prefer native lists and mapped dependencies for fixed inputs.
+- Opt in to unstable features when they help.
+- Run project tools through their package manager, such as `uv run` or `bun run`.
+- Reserve `uvx` and `bunx` for undeclared tools.
+- Do not stack command runners.
 - Call global tools directly. Do not add recipes to install them.
 - Use `[parallel]` for independent recipes that do not write the same files.
 - Keep recipe output quiet while preserving failure details.
 - Pass output flags such as `--quiet` and `--output-format=concise` in recipes.
-- Put multi-line shell logic in a script. Have scripts call tools directly rather than invoking `just`.
+- Move multi-line shell logic into scripts.
+- Call tools directly from scripts.
 - Check the file with `just --fmt --check` and use `just --list` to verify its public entry points.
 
 ## Arguments and environment

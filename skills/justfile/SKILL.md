@@ -42,8 +42,9 @@ Keep defaults and validation in the tool's config, manifest, or script so direct
 - Use recipe dependencies instead of invoking `just` from a recipe. The exception is `just --fmt` for the justfile itself. Prefer native lists and mapped dependencies over shell loops for a fixed set of inputs. Opt in to unstable features when they help.
 - Use the package manager's plain runner for project tools. Use `uvx` or `bunx` only for tools the project does not declare. Do not stack command runners.
 - Call global tools directly. Do not add recipes to install them.
-- Use `[parallel]` for independent recipes that do not write the same files. Keep output quiet enough to read and retain failure details.
-- Pass output-only flags, such as `--quiet` or `--output-format=concise`, in recipes so direct runs keep the tool's default output.
+- Use `[parallel]` for independent recipes that do not write the same files.
+- Keep recipe output quiet while preserving failure details.
+- Pass output flags such as `--quiet` and `--output-format=concise` in recipes.
 - Put multi-line shell logic in a script. Have scripts call tools directly rather than invoking `just`.
 - Check the file with `just --fmt --check` and use `just --list` to verify its public entry points.
 

@@ -1,10 +1,16 @@
 ---
 name: sysinfo
-description: Collect machine facts that take several platform-specific commands, such as OS and WSL details, CPU, memory, GPUs, installer and cache paths of uv, pixi, cargo, and bun, their global packages, disk volumes, Dev Drives, and Developer Mode. Use before guessing a path or running several commands to learn about the machine.
+description: Use when checking hardware, disk space, or development tool paths across Windows, WSL, and Linux.
 ---
 
-# Machine facts
+# System information
 
-Run `uv run scripts/sysinfo.py <section>...` from this skill's directory. It prints UTF-8 JSON, and `--help` lists the sections.
+Run `uv run --no-project python scripts/sysinfo.py <section>...` from this skill's directory.
 
-Paths in the output are native to the Python process, so convert them with `cygpath` or `wslpath` before using them in Git Bash or across Windows and WSL.
+- `machine` for OS, hardware, and WSL details.
+- `paths` for uv, Pixi, Cargo, and Bun installation and cache directories.
+- `disk` for disk usage, Windows file systems, and Developer Mode.
+
+Check the target filesystem directly when working with mounted storage.
+
+Convert paths with `cygpath` or `wslpath` when crossing Windows, Git Bash, and WSL.

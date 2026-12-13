@@ -82,21 +82,6 @@ def registry_value(key: str, name: str) -> object | None:
     return None
 
 
-# environment
-
-
-def environment_section() -> Facts:
-    info = {
-        "system": platform.system(),
-        "release": platform.release(),
-        "machine": platform.machine(),
-        "home": str(Path.home()),
-    }
-    if distro := os.environ.get("WSL_DISTRO_NAME"):
-        info["WSL_DISTRO_NAME"] = distro
-    return info
-
-
 # machine
 
 
@@ -204,6 +189,10 @@ def machine_section() -> Facts:
     memory = memory_bytes()
     info = {
         "platform": PLATFORM,
+        "system": platform.system(),
+        "release": platform.release(),
+        "machine": platform.machine(),
+        "home": str(HOME),
         "os": os_name(),
         "cpu": cpu_name(),
         "cores": os.cpu_count(),
@@ -211,6 +200,8 @@ def machine_section() -> Facts:
         "gpus": gpus(),
         "wsl_distros": wsl_distros(),
     }
+    if distro := os.environ.get("WSL_DISTRO_NAME"):
+        info["WSL_DISTRO_NAME"] = distro
     if PLATFORM == WSL:
         info["note"] = (
             "Cores and memory are WSL VM limits. GPUs are the Windows host's."
@@ -282,24 +273,6 @@ def paths_section() -> Facts:
     }
 
 
-# packages
-
-
-def output_lines(*command: str) -> list[str] | None:
-    output = run(*command)
-    return None if output is None else output.splitlines()
-
-
-def packages_section() -> Facts:
-    # The list formats differ per tool, so the raw lines are the data.
-    return {
-        "pixi": output_lines("pixi", "global", "list"),
-        "uv": output_lines("uv", "tool", "list"),
-        "cargo": output_lines("cargo", "install", "--list"),
-        "bun": output_lines("bun", "pm", "ls", "--global"),
-    }
-
-
 # disk
 
 
@@ -349,19 +322,14 @@ def disk_section() -> Facts:
 
 
 SECTIONS: dict[str, tuple[Callable[[], Facts], str]] = {
-    "environment": (
-        environment_section,
-        "process OS, kernel release, architecture, home, and WSL distro when present",
-    ),
     "machine": (
         machine_section,
-        "platform, OS, CPU, cores, memory, GPUs, and WSL distros",
+        "OS, architecture, home, CPU, memory, GPUs, and WSL distros",
     ),
     "paths": (
         paths_section,
         "bin, package source, and cache dirs of uv, pixi, cargo, bun",
     ),
-    "packages": (packages_section, "global packages of pixi, uv, cargo, and bun"),
     "disk": (disk_section, "volume sizes, Windows file systems, and Developer Mode"),
 }
 
@@ -383,9 +351,8 @@ def main() -> None:
         epilog=(
             f"sections:\n{sections}\n\n"
             "examples:\n"
-            "  uv run sysinfo.py environment\n"
-            "  uv run sysinfo.py machine\n"
-            "  uv run sysinfo.py paths packages"
+            "  uv run --no-project python scripts/sysinfo.py machine\n"
+            "  uv run --no-project python scripts/sysinfo.py paths disk"
         ),
     )
     parser.add_argument(

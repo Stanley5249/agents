@@ -19,14 +19,14 @@ def returning(output: str | None) -> Callable[..., str | None]:
 def test_cli_writes_utf8_when_the_default_encoding_is_ascii() -> None:
     env = os.environ | {"PYTHONIOENCODING": "ascii", "WSL_DISTRO_NAME": "測試 Distro"}
     result = subprocess.run(
-        [sys.executable, Path(sysinfo.__file__), "environment"],
+        [sys.executable, Path(sysinfo.__file__), "machine"],
         capture_output=True,
         check=True,
         env=env,
         timeout=10,
     )
-    environment = json.loads(result.stdout.decode())["environment"]
-    assert environment["WSL_DISTRO_NAME"] == "測試 Distro"
+    machine = json.loads(result.stdout.decode())["machine"]
+    assert machine["WSL_DISTRO_NAME"] == "測試 Distro"
 
 
 @pytest.mark.parametrize(
@@ -47,23 +47,6 @@ def test_run_returns_none_when_the_command_fails(
 
     monkeypatch.setattr(sysinfo.subprocess, "run", fake_run)
     assert sysinfo.run("tool") is None
-
-
-def test_packages_distinguish_empty_output_from_failure(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    outputs = iter(["", None, "cargo", "bun"])
-
-    def fake_run(*_command: str) -> str | None:
-        return next(outputs)
-
-    monkeypatch.setattr(sysinfo, "run", fake_run)
-    assert sysinfo.packages_section() == {
-        "pixi": [],
-        "uv": None,
-        "cargo": ["cargo"],
-        "bun": ["bun"],
-    }
 
 
 @pytest.mark.parametrize("output", ["not json", "", None])

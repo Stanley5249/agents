@@ -1,6 +1,6 @@
 ---
 name: python
-description: Python project conventions for coding, pyproject, uv, ruff, and pyrefly. Use when writing, reviewing, or setting up Python code or a uv project.
+description: Use when writing or reviewing Python code or setting up Python projects, including those using uv or Pixi.
 ---
 
 # Python
@@ -69,5 +69,5 @@ uv.lock merge=binary linguist-language=TOML linguist-generated=true -diff
 
 ## Justfile
 
-- Run project tools with `uv run` without `--locked`.
+- In uv projects, run tools with `uv run` without `--locked`.
 - Use `uvx <tool>@latest` for one-off tools.

@@ -28,11 +28,8 @@ I am Stanley, a CSIE master's student from Taiwan whose first language is Tradit
 
 ### Links
 
-- Use descriptive link text in prose and lists.
-- Use relative links for repository files and stable URLs for external documentation.
-- Use shorthand for issues, pull requests, and commits where the platform links them automatically.
-- Use explicit links in repository Markdown.
-- Prefer reference-style links when long URLs interrupt the text.
+- Link references readers may want to open.
+- Use backticks for commands, code symbols, and literal paths.
 
 ### Review
 

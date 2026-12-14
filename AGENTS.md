@@ -1,4 +1,4 @@
-# Agents
+# Agent instructions
 
 Follow the [contribution guide](CONTRIBUTING.md) for commits.
 

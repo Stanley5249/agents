@@ -25,12 +25,17 @@ Read only the references and language skills relevant to the task.
 
 ## Documentation
 
-- Start with minimal documents and expand them as needed. Get approval before writing extensive documentation.
-- Tailor the README to its audience and project type.
-- List prerequisites in the README or contributor guide.
-- Include installation commands or links to installation guides, such as `[uv](https://docs.astral.sh/uv/getting-started/installation/)`.
-- Document environment setup and common development commands for contributors.
-- Put supporting documents in `docs/` and avoid duplicating information maintained elsewhere.
+- Start with the essentials. Get approval before writing extensive documentation.
+- Use the project name as the README title. Default to "Contributing" for `CONTRIBUTING.md` and "Agent instructions" for `AGENTS.md`.
+- Explain what the project does. Name the software it builds on when that clarifies its role.
+- Organize the README around what readers want to do.
+- Show a common task early with a short code or command example.
+- List prerequisites by task. Mention optional tools where readers need them.
+- Give installation commands or link to setup instructions.
+- Document development setup and common commands. Move them to `CONTRIBUTING.md` when they distract from using the project.
+- Put supporting documents in `docs/`.
+- Omit details that change often and are easy to look up, such as directory trees.
+- Avoid duplicating details that need regular updates. Repeat short, stable facts when that saves readers a lookup.
 
 ## Audits and migrations
 

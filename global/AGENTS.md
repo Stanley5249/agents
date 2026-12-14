@@ -28,7 +28,7 @@ I am Stanley, a CSIE master's student from Taiwan whose first language is Tradit
 
 ### Links
 
-- Link words within the sentence.
+- Use descriptive link text in prose and lists.
 - Use relative links for repository files and stable URLs for external documentation.
 - Use shorthand for issues, pull requests, and commits where the platform links them automatically.
 - Use explicit links in repository Markdown.

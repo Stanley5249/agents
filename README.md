@@ -1,6 +1,6 @@
 # Agents
 
-Shared instructions and skills for Claude Code, Codex, and Pi.
+Shared instructions and skills for Antigravity CLI, Claude Code, Codex, and Pi.
 
 ## Prerequisites
 
@@ -25,10 +25,11 @@ The script creates these files:
 | ----------------------- | -------------------------------- |
 | `~/.agents/AGENTS.md`   | Link to `global/AGENTS.md`.      |
 | `~/.codex/AGENTS.md`    | Link to `~/.agents/AGENTS.md`.   |
+| `~/.gemini/AGENTS.md`   | Link to `~/.agents/AGENTS.md`.   |
 | `~/.pi/agent/AGENTS.md` | Link to `~/.agents/AGENTS.md`.   |
 | `~/.claude/CLAUDE.md`   | The line `@~/.agents/AGENTS.md`. |
 
-Codex and Pi don't read `~/.agents/AGENTS.md`, so they need their own links. The script skips a file that already exists. To give one agent its own instructions, replace its link with a file.
+The script skips a file that already exists. To give one agent its own instructions, replace its link with a file.
 
 3. Add skills.
 
@@ -37,6 +38,8 @@ Run [Vercel Skills](https://github.com/vercel-labs/skills) and choose which skil
 ```bash
 bunx skills add ./skills --global --agent claude-code codex pi
 ```
+
+[Antigravity CLI](https://antigravity.google/docs/skills/#cli-skill-locations) reads skills from `~/.agents/skills/` directly. Skills in `~/.gemini/config/skills/` take precedence when names match.
 
 ### Disabling skill invocation
 

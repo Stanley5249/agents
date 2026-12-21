@@ -1,6 +1,7 @@
 from pathlib import Path
 
-from link import CLAUDE_IMPORT, claude_import, link
+import pytest
+from link import CLAUDE_IMPORT, REPO, claude_import, link, main
 
 
 def test_link_creates_then_keeps_the_link(tmp_path: Path) -> None:
@@ -32,3 +33,13 @@ def test_claude_import_leaves_existing_instructions_alone(tmp_path: Path) -> Non
     path.write_text(text, encoding="utf-8", newline="\n")
     assert claude_import(path).startswith("skipped")
     assert path.read_text() == text
+
+
+def test_main_links_antigravity(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(Path, "home", classmethod(lambda _cls: tmp_path))
+    main()
+    path = tmp_path / ".gemini" / "AGENTS.md"
+    assert path.readlink() == tmp_path / ".agents" / "AGENTS.md"
+    assert path.resolve() == REPO / "global" / "AGENTS.md"

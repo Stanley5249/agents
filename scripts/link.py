@@ -1,8 +1,7 @@
 """Link the global instructions of this repository into each agent's home.
 
-~/.agents/AGENTS.md links to global/AGENTS.md. Codex and Pi read their own
-files, so ~/.codex/AGENTS.md and ~/.pi/agent/AGENTS.md link to
-~/.agents/AGENTS.md. Claude Code gets ~/.claude/CLAUDE.md with an import line.
+~/.agents/AGENTS.md links to global/AGENTS.md. Antigravity, Codex and Pi link
+their own AGENTS.md files to the shared file. Claude Code gets an import line.
 An existing file that is not the expected link is left alone, so an agent can
 keep its own instructions.
 """
@@ -37,6 +36,7 @@ def main() -> None:
     home = Path.home()
     shared = home / ".agents" / "AGENTS.md"
     print(link(shared, REPO / "global" / "AGENTS.md"))
+    print(link(home / ".gemini" / "AGENTS.md", shared))
     print(link(home / ".codex" / "AGENTS.md", shared))
     print(link(home / ".pi" / "agent" / "AGENTS.md", shared))
     print(claude_import(home / ".claude" / "CLAUDE.md"))

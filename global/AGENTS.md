@@ -56,6 +56,17 @@ Include these sections when relevant:
 - Use JavaScript with `bun` or `bunx`.
 - For a global tool, prefer `pixi global`, `uv tool`, `bun install -g`, or `cargo binstall`, and use `winget` or `apt` only when none of them can.
 
+### Browser
+
+- Use the built-in browser when available or `agent-browser` from the shell.
+- Use `agent-browser <command> --help` to check options for a specific command.
+- Give each task a unique `--session` and close only that session when done.
+- Keep the browser headless unless I ask for a visible window.
+- Use `--restore <name>` only when I ask to keep a login across tasks.
+- Connect to my running browser only when I ask. Preserve my tabs and disconnect when done.
+- Use `snapshot -i` for controls and screenshots for visual checks.
+- Use `screenshot --full` when the entire page matters.
+
 ## Version control
 
 Follow a project's conventions and contributing guide over the rules below.

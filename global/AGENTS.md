@@ -49,7 +49,8 @@ Include these sections when relevant:
 
 ## Tools
 
-- Keep temporary scripts, experiments, and intermediate files in a dedicated scratch directory for each session. Use the OS temporary directory when the agent provides none.
+- Keep temporary scripts, experiments, and intermediate files in the session's scratch directory from the environment, or in a new OS temporary directory if there is none.
+- Never put temporary files in a repository, even in an ignored folder.
 - Run Python scripts with inline metadata using `uv run <script>`.
 - Run other standalone Python scripts with `uv run --no-project python`.
 - Run one-off Python tools with `uvx`.

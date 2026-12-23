@@ -1,3 +1,4 @@
+from os.path import samestat
 from pathlib import Path
 
 import pytest
@@ -41,5 +42,7 @@ def test_main_links_antigravity(
     monkeypatch.setattr(Path, "home", classmethod(lambda _cls: tmp_path))
     main()
     path = tmp_path / ".gemini" / "AGENTS.md"
-    assert path.readlink() == tmp_path / ".agents" / "AGENTS.md"
+    shared = tmp_path / ".agents" / "AGENTS.md"
+    # On Windows, readlink() may add a \\?\ prefix, so compare the files.
+    assert samestat(path.readlink().lstat(), shared.lstat())
     assert path.resolve() == REPO / "global" / "AGENTS.md"

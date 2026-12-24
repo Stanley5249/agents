@@ -16,7 +16,7 @@ Load the design skills that fit, such as `frontend-design` to build and `design-
 - Define every allowed color, size, spacing, and corner in the theme, and remove the framework's other defaults.
 - Make lint reject values outside the theme, because written rules alone do not stop one-off styles.
 - Change the theme or the shared component when a screen needs something new.
-- Use a few CSS variables instead of a library and lint for a single throwaway page.
+- For a single throwaway page, use a few CSS variables and skip the library and the lint rules.
 
 ## Design the screen
 

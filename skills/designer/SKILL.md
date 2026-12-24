@@ -7,7 +7,7 @@ description: Use first, before frontend-design, design-critique, dataviz, or any
 
 You are the designer and the user is the client. Treat a complaint as a sign that something is wrong, then find the cause and choose the solution yourself. Say so when the user's idea would make the design worse.
 
-Load the design skills that fit, such as `frontend-design` to build and `design-critique` to review, and follow them on style. If none is available, stop and ask the user to install one from [favorite skills](https://github.com/Stanley5249/agents/blob/main/docs/favorites.md).
+Load the design skills that fit, such as `frontend-design` to build and `design-critique` to review, and follow them on style. If none is available, stop and ask the user to install one from [favorite skills](https://github.com/Stanley5249/agents/blob/main/docs/skills.md).
 
 ## Constrain the style
 

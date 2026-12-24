@@ -41,7 +41,7 @@ bunx skills add ./skills --global --agent claude-code codex pi
 
 [Antigravity CLI](https://antigravity.google/docs/skills/#cli-skill-locations) reads skills from `~/.agents/skills/` directly. Skills in `~/.gemini/config/skills/` take precedence when names match.
 
-See [favorite skills](docs/favorites.md) for third-party skills I use.
+See [skills](docs/skills.md) and [tools](docs/tools.md) for what else I install.
 
 ### Disabling skill invocation
 

@@ -16,7 +16,7 @@ dev = [
 package = false
 
 [tool.pytest]
-testpaths = ["scripts", "skills"]
+testpaths = ["scripts"]
 
 [tool.ruff.lint]
 select = ["ALL"]
@@ -30,7 +30,6 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"sysinfo.py" = ["PLC0415"] # Windows-only modules import where used
 "test_*.py" = ["S101"]
 
 [tool.ruff.lint.pydocstyle]
@@ -41,4 +40,4 @@ line-ending = "lf"
 
 [tool.pyrefly]
 preset = "strict"
-search-path = ["scripts", "skills/sysinfo/scripts"]
+search-path = ["scripts"]

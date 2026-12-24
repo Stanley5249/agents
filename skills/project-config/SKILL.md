@@ -1,28 +1,26 @@
 ---
 name: project-config
-description: Use when setting up or maintaining a project's development tools, repository conventions, or build and release workflows.
+description: Use before editing a README.md, CONTRIBUTING.md, or docs/ file, and before changing CI workflows, formatter or editor settings, .gitattributes, licenses, or release notes.
 ---
 
 # Project configuration
 
-Read only the references and language skills relevant to the task.
+## Tools and settings
 
-## References
+Before you change one of these, read its guide:
 
-- [Git](references/git.md) when changing attributes or ignore rules.
-- [CI](references/ci.md) when creating or changing workflows.
-- [Licenses](references/licenses.md) when choosing or updating project licenses.
-- [oxfmt](references/oxfmt.md) when configuring or running the formatter.
-- [Pixi](references/pixi.md) when configuring Pixi environments or dependencies.
-- [Zed](references/zed.md) when changing editor settings.
-- [Releases](references/release.md) when preparing changelogs or release notes.
+| What you change | Guide |
+| --- | --- |
+| Formatter settings, or formatting Markdown, JSON, YAML, TOML | [oxfmt](references/oxfmt.md) |
+| `.github/workflows/` | [CI](references/ci.md) |
+| `.gitattributes` or `.gitignore` | [Git](references/git.md) |
+| `.zed/settings.json` | [Zed](references/zed.md) |
+| `LICENSE` | [Licenses](references/licenses.md) |
+| Changelogs or release notes | [Releases](references/release.md) |
 
-Use the `agent-instructions` skill for `AGENTS.md`, `CLAUDE.md`, and skills.
+For a new project, read the Git guide too. Use the `justfile` skill for recipes, and the `agent-instructions` skill for `AGENTS.md`, `CLAUDE.md`, and skills.
 
-## Development tools
-
-- Declare tools in the project manifest when they need the project environment or a shared version.
-- Otherwise, use the latest release through a global installation, `bunx`, or `uvx`.
+- For an audit, show the proposed changes and let the user choose. When the user asks for the change itself, make it.
 
 ## Documentation
 
@@ -37,8 +35,3 @@ Use the `agent-instructions` skill for `AGENTS.md`, `CLAUDE.md`, and skills.
 - Rewrite the affected section when something changes instead of appending a note.
 - Refer only to what readers can open. Leave out ignored files, temporary branches, and private projects.
 - Keep the user's wording when editing their text, and leave out what they deleted.
-
-## Audits and migrations
-
-- Compare the project's configuration against these conventions.
-- Show the proposed changes and let the user choose which to apply.

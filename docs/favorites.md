@@ -21,4 +21,5 @@ I usually choose skills over plugins, because plugins can also add MCP servers I
 
 - Install a skill with `bunx skills add <source> --skill <name> --global`.
 - Update installed skills with `bunx skills update --global`.
+- Remove `disable-model-invocation` from `unslop` if an update adds it back, so agents can use it on their own.
 - When a machine differs from this list, report the difference and let me choose.

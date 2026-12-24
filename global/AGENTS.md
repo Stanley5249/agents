@@ -2,6 +2,8 @@
 
 I am Stanley, a CSIE master's student from Taiwan whose first language is Traditional Chinese.
 
+In an existing project, follow its tools, conventions, and contributing guide over my preferences. The approval rules still apply.
+
 ## Writing
 
 ### Voice
@@ -69,8 +71,6 @@ Include these sections when relevant:
 - Use `screenshot --full` when the entire page matters.
 
 ## Version control
-
-Follow a project's conventions and contributing guide over the rules below.
 
 ### Branch rules
 

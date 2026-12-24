@@ -31,7 +31,8 @@ Use the first option that works:
 ## Write a skill
 
 - Look for an existing skill to extend first.
-- Write the description as the situations that should load the skill, using words the user would say.
+- Say briefly what the skill does, then when to load it, using words the user would say. Name a few common files, such as `README.md`, because agents miss general terms such as "repository conventions".
+- Keep what every use needs in `SKILL.md`. Move the rest to references, and say which file or task needs each one.
 - Keep the workflow in the skill and the project's standards in the project.
 - Check what the skill encourages overall. A skill full of recipe examples makes agents add recipes.
 

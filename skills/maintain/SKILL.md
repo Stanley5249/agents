@@ -1,6 +1,6 @@
 ---
 name: maintain
-description: Maintain a project's docs, agent rules, CI, Git and editor settings, and releases. Use when starting a project, when writing or trimming a README, docs/, AGENTS.md, or a skill, when changing CI workflows, formatting, or .gitattributes, or when preparing a release.
+description: Maintain a project's docs, agent rules, CI, Git and editor settings, and releases. Use when starting a project, when writing or trimming a README, docs/, AGENTS.md, or a skill, when changing CI workflows, formatting, or .gitattributes, before adding a just recipe, or when preparing a release.
 ---
 
 # Maintain a project
@@ -22,6 +22,17 @@ Before you change one of these, read its guide:
 For a new project, read the Git guide too.
 
 - For an audit, show the proposed changes and let the user choose. When the user asks for the change itself, make it.
+
+## When to add a just recipe
+
+- Keep conventional development tasks such as `fmt`, `check`, and `test`, even when they run a single tool.
+- Add custom recipes for tasks that combine steps or require shared setup.
+- Document direct commands for standalone scripts and applications.
+- Keep defaults and validation in the tool's configuration or script.
+- Let maintenance scripts ask for confirmation before deleting data.
+- Skip the justfile if the project has no shared development tasks.
+
+Use the `justfile` skill to write or edit recipes.
 
 ## Documentation
 

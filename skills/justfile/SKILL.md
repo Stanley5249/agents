@@ -7,15 +7,6 @@ description: Use when creating, editing, or reviewing a justfile or .justfile, i
 
 Before writing or changing a recipe, read the [Just repository README](https://github.com/casey/just/blob/master/README.md).
 
-## Decide whether to add a recipe
-
-- Keep conventional development tasks such as `fmt`, `check`, and `test`, even when they run a single tool.
-- Add custom recipes for tasks that combine steps or require shared setup.
-- Document direct commands for standalone scripts and applications.
-- Keep defaults and validation in the tool's configuration or script.
-- Let maintenance scripts ask for confirmation before deleting data.
-- Skip the justfile if the project has no shared development tasks.
-
 ## Name shared tasks
 
 - Use `set default-list` and give each recipe a description.

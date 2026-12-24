@@ -50,5 +50,5 @@ Make the choice I would make. Start from the defaults below, and search my threa
 ## Use what you found
 
 - Act on clear evidence. Tell me briefly what you inferred and link the threads that support it.
-- Ask only about choices that are costly to undo or that the evidence leaves open. Ask at most three at a time, explain unfamiliar terms, and recommend an answer.
+- Ask only about choices that are costly to undo or that the evidence leaves open, following the `interview` skill.
 - Suggest a rule for this skill or `AGENTS.md` when a preference keeps coming back, and wait for my approval.

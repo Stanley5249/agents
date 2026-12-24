@@ -1,9 +1,9 @@
 ---
-name: project-config
-description: Use before editing a README.md, CONTRIBUTING.md, or docs/ file, and before changing CI workflows, formatter or editor settings, .gitattributes, licenses, or release notes.
+name: maintain
+description: Maintain a project's docs, agent rules, CI, Git and editor settings, and releases. Use when starting a project, when writing or trimming a README, docs/, AGENTS.md, or a skill, when changing CI workflows, formatting, or .gitattributes, or when preparing a release.
 ---
 
-# Project configuration
+# Maintain a project
 
 ## Tools and settings
 
@@ -17,8 +17,9 @@ Before you change one of these, read its guide:
 | `.zed/settings.json` | [Zed](references/zed.md) |
 | `LICENSE` | [Licenses](references/licenses.md) |
 | Changelogs or release notes | [Releases](references/release.md) |
+| `AGENTS.md`, `CLAUDE.md`, or skills, or a repeated agent mistake | [Agent instructions](references/agent-instructions.md) |
 
-For a new project, read the Git guide too. Use the `justfile` skill for recipes, and the `agent-instructions` skill for `AGENTS.md`, `CLAUDE.md`, and skills.
+For a new project, read the Git guide too.
 
 - For an audit, show the proposed changes and let the user choose. When the user asks for the change itself, make it.
 

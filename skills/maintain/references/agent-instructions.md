@@ -1,8 +1,3 @@
----
-name: agent-instructions
-description: Use when writing, reviewing, or shortening AGENTS.md, CLAUDE.md, skills, or other agent rules, and when turning mistakes from a session into lasting fixes.
----
-
 # Agent instructions
 
 ## Fix a repeated mistake

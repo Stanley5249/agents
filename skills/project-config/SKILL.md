@@ -29,14 +29,14 @@ Use the `agent-instructions` skill for `AGENTS.md`, `CLAUDE.md`, and skills.
 - Start with the essentials. Get approval before writing extensive documentation.
 - Use the project name as the README title. Default to "Contributing" for `CONTRIBUTING.md` and "Agent instructions" for `AGENTS.md`.
 - Explain what the project does. Name the software it builds on when that clarifies its role.
-- Organize the README around what readers want to do.
-- Show a common task early with a short code or command example.
-- List prerequisites by task. Mention optional tools where readers need them.
-- Give installation commands or link to setup instructions.
+- Organize the README around what readers want to do, and show a common task early with a short example.
+- List prerequisites by task, with an installation command or link. Mention optional tools where readers need them, and skip basics they already know.
 - Document development setup and common commands. Move them to `CONTRIBUTING.md` when they distract from using the project.
-- Put supporting documents in `docs/`.
-- Omit details that change often and are easy to look up, such as directory trees.
-- Avoid duplicating details that need regular updates. Repeat short, stable facts when that saves readers a lookup.
+- Put supporting documents in `docs/`, such as `docs/design.md` for rules any implementation must keep and `docs/decisions.md` for choices and failed approaches that still matter.
+- Write what the code cannot show. Omit details that change often and are easy to look up, such as directory trees. Repeat short, stable facts when that saves readers a lookup.
+- Rewrite the affected section when something changes instead of appending a note.
+- Refer only to what readers can open. Leave out ignored files, temporary branches, and private projects.
+- Keep the user's wording when editing their text, and leave out what they deleted.
 
 ## Audits and migrations
 

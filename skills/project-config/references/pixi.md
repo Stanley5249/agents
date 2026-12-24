@@ -5,6 +5,11 @@ Read the [Pixi documentation](https://pixi.prefix.dev/) before changing Pixi con
 ## Run tools
 
 - Use `pixi run` for tools managed by Pixi.
+- Call global tools directly instead of through `pixi exec`.
+
+## Environments
+
+- Start with the default environment. Add a feature or another environment only when packages conflict or a task needs a different set.
 
 ## Python manifests
 

@@ -27,7 +27,6 @@ Use the first option that works:
 - Put project workflows and design in the project's documents, and link to them.
 - Put knowledge that several projects need for one topic in a skill.
 - Write each rule in one place, at the narrowest scope that covers it.
-- Get approval before changing rules shared by all projects.
 
 ## Write a skill
 

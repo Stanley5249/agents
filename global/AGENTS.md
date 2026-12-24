@@ -104,6 +104,8 @@ These actions require explicit approval.
 - Make changes on external services, such as pushing commits, merging a PR, editing an issue, or posting a comment. Show the proposed command or a brief summary first.
 - Create a worktree with an estimated 1 GB or more of compilation artifacts, such as in C or Rust projects. Virtual environments are allowed, such as in Python and JS projects.
 
+Edit these global instructions, or suggest a change to them, only when I ask.
+
 Treat work in an SSH workspace the same as local work.
 
 ## Common mistakes

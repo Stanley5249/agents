@@ -15,8 +15,9 @@ Read only the references and language skills relevant to the task.
 - [oxfmt](references/oxfmt.md) when configuring or running the formatter.
 - [Pixi](references/pixi.md) when configuring Pixi environments or dependencies.
 - [Zed](references/zed.md) when changing editor settings.
-- [Coding agents](references/coding-agents.md) when configuring agents or instruction files.
 - [Releases](references/release.md) when preparing changelogs or release notes.
+
+Use the `agent-instructions` skill for `AGENTS.md`, `CLAUDE.md`, and skills.
 
 ## Development tools
 

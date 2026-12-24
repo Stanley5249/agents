@@ -1,11 +1,11 @@
 ---
-name: feedback-loop
+name: reviewer
 description: Use when the user asks for repeated review and revision with delegated agents.
 argument-hint: "[target] [agent or model]"
 disable-model-invocation: true
 ---
 
-# Feedback loop
+# Reviewer
 
 Reviewers report findings. You verify them and make corrections.
 

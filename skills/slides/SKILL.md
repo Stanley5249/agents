@@ -6,7 +6,7 @@ description: Use when planning, drafting, building, or revising a presentation f
 # Slides
 
 - Stop at the stage the presenter asked for. A request for a draft ends with Markdown.
-- In a checkout of [Stanley5249/slides](https://github.com/Stanley5249/slides), read `AGENTS.md`, `docs/design.md`, and `docs/authoring.md` first. They decide what goes on a slide and how it looks.
+- In a checkout of [Stanley5249/slides](https://github.com/Stanley5249/slides), read `AGENTS.md` and follow the project links to its slide design and authoring guides first. They decide what goes on a slide and how it looks.
 - Look for those guides in the repository when there is no checkout. If you cannot read them, say so and continue with the available material.
 
 ## Plan the talk

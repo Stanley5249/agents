@@ -25,7 +25,7 @@ Use other skills where they help, such as `frontend-design` to build and `design
 - Set a small scale for type, spacing, control sizes, corners, and elevation.
 - Decide how alignment, grouping, and contrast show what matters most.
 - Try a new design language on one representative screen before applying it elsewhere.
-- Record lasting choices and their reasons in the project's design document.
+- Keep visual and interaction rules that the UI cannot show in the project's UI guide. Follow the `maintain` skill when naming or moving it.
 
 ## Constrain implementation
 

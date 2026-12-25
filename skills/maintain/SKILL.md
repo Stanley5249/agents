@@ -11,6 +11,7 @@ Before you change one of these, read its guide:
 
 | What you change | Guide |
 | --- | --- |
+| README, project docs, or a documentation migration | [Documentation](references/documentation.md) |
 | Formatter settings, or formatting Markdown, JSON, YAML, TOML | [oxfmt](references/oxfmt.md) |
 | `.github/workflows/` | [CI](references/ci.md) |
 | `.gitattributes` or `.gitignore` | [Git](references/git.md) |
@@ -36,14 +37,9 @@ Use the `justfile` skill to write or edit recipes.
 
 ## Documentation
 
-- Start with the essentials. Get approval before writing extensive documentation.
-- Use the project name as the README title. Default to "Contributing" for `CONTRIBUTING.md` and "Agent instructions" for `AGENTS.md`.
-- Explain what the project does. Name the software it builds on when that clarifies its role.
-- Organize the README around what readers want to do, and show a common task early with a short example.
-- List prerequisites by task, with an installation command or link. Mention optional tools where readers need them, and skip basics they already know.
-- Document development setup and common commands. Move them to `CONTRIBUTING.md` when they distract from using the project.
-- Put supporting documents in `docs/`, such as `docs/design.md` for rules any implementation must keep and `docs/decisions.md` for choices and failed approaches that still matter.
-- Write what the code cannot show. Omit details that change often and are easy to look up, such as directory trees. Repeat short, stable facts when that saves readers a lookup.
-- Rewrite the affected section when something changes instead of appending a note.
-- Refer only to what readers can open. Leave out ignored files, temporary branches, and private projects.
+- Get approval before writing extensive documentation.
+- Write what readers need and cannot reliably recover from the project.
+- Prefer fixing the interface or adding a check when that removes the need for instructions.
+- Keep each fact in one place. Repeat a short, stable fact when it saves a lookup.
+- Rewrite the affected section when behavior changes. Remove obsolete guidance.
 - Keep the user's wording when editing their text, and leave out what they deleted.

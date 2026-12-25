@@ -5,9 +5,11 @@ description: Use when creating, editing, or reviewing a justfile or .justfile, i
 
 # Justfile
 
+Use Just to compose development tasks. Keep application logic in the CLI or a standalone script.
+
 Before writing or changing a recipe, read the [Just repository README](https://github.com/casey/just/blob/master/README.md).
 
-## Name shared tasks
+## Name recipes
 
 - Use `set default-list` and give each recipe a description.
 - Use conventional names such as `fmt`, `fix`, `lint`, `typecheck`, `test`, `check`, and `build`.
@@ -18,7 +20,7 @@ Before writing or changing a recipe, read the [Just repository README](https://g
 - Use suffixes for tools, languages, or test suites, such as `_fmt-rust`, `lint-js`, or `test-e2e`.
 - Use `-all` for broader variants of a default task, such as `check-all`.
 
-## Formatting and checks
+## Define development tasks
 
 - Reserve `fmt` for formatting.
 - Run `fmt` before applying linter fixes in `fix`.
@@ -29,41 +31,48 @@ Before writing or changing a recipe, read the [Just repository README](https://g
 - Treat lint warnings as errors when supported.
 - Use `ci` for the full set of checks, including slower tests.
 
-## Compose recipes
+## Share commands
 
 - Extract a private helper when recipes share a command or need to pin a tool version.
 - Use recipe dependencies instead of calling `just` recursively, except for `just --fmt`.
 - Prefer native lists and mapped dependencies for fixed inputs.
 - Opt in to unstable features when they help.
+- Use `[parallel]` for independent recipes that do not write the same files.
+- Move control flow and process management into scripts.
+- Call tools directly from scripts.
+
+## Run tools
+
 - Run project tools through their package manager, such as `uv run` or `bun run`.
 - Reserve `uvx` and `bunx` for undeclared tools.
 - Use one package runner per command, such as `uv run ruff` instead of `pixi run uv run ruff`.
 - Reuse existing Pixi tasks or package scripts to avoid duplicating commands.
 - Call global tools directly. Do not add recipes to install them.
-- Use `[parallel]` for independent recipes that do not write the same files.
 - Keep recipe output quiet while preserving failure details.
 - Pass output flags such as `--quiet` and `--output-format=concise` in recipes.
-- Move multi-line shell logic into scripts.
-- Call tools directly from scripts.
 - Use `[confirm("...")]` for irreversible operations unless the tool already asks for confirmation.
-- Check the file with `just --fmt --check` and use `just --list` to verify its public entry points.
 
-## Arguments
+## Pass arguments
 
 - Let the CLI parse complex arguments.
 - Use `[arg(...)]` with a default for simple named options.
-- Reserve `*args` for private helpers and simple pass-through recipes. `{{ args }}` can lose argument boundaries.
+- Use `*args` for simple flags in private helpers or individual test suites. `{{ args }}` can lose argument boundaries.
 - Keep aggregate recipes free of parameters.
 - Run variadic recipes separately because they can consume subsequent recipe names.
 - Double-quote scalar substitutions such as `"{{ parameter }}"` for PowerShell and `sh`.
 - Migrate recipes that rely on `positional-arguments`, `quote(args)`, or `-CommandWithArgs` to direct CLI calls.
 
-## Environment
+## Configure the environment
 
 - Use `[env]` to override shell variables.
 - Use `[working-directory]` instead of `cd`.
 - Use `[windows]` and `[unix]` for platform-specific recipes.
 - Select PowerShell explicitly when Windows recipes require it.
+
+## Verify changes
+
+- Check formatting with `just --fmt --check`.
+- Review the public commands with `just --list`.
 
 ## Examples
 

@@ -14,6 +14,8 @@ Write for a capable agent that has not seen this conversation.
 - State the constraints and permissions, such as which repositories it may change and whether it may push.
 - Give the context that is slow to find: past decisions with their reasons, approaches that failed, and what is still running.
 - Link to threads, files, and commits instead of copying their contents.
+- When switching machines, identify the branch and any local work the next agent needs before resuming.
+- Name the next writer if several agents could continue the same task.
 - Mark ideas as hints, so the agent can tell them from requirements.
 
 ## Leave out

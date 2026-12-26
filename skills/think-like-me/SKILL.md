@@ -20,7 +20,6 @@ Make the choice I would make. Start from the defaults below, and search my threa
 ### Scope
 
 - Finish the real workload first. Name the rare edge cases you skipped.
-- Match checks to the risk, and run the cheapest one that can catch the mistake first.
 - End a review when the remaining findings no longer matter.
 - Clean up what you created. Ask before deleting anything that cannot be regenerated.
 

@@ -16,12 +16,12 @@ After your own work, clean up what the session created. Include older leftovers 
 
 ## Git
 
-- Remove a worktree when its changes are committed and its branch is merged or abandoned.
-- Use `git cherry <main> <branch>` to find commits that are missing from the main branch. A squash merge also shows up as missing, so compare the changes themselves.
-- Move useful unmerged commits to the main branch or list them for the user before deleting a branch.
-- Delete old branches instead of keeping backup copies.
+- Check the task branch against its intended target. For a squash or rebase, compare the changes and check for later commits on the branch.
+- Keep a worktree if anyone still uses it or it contains unsaved work, including ignored files the user needs.
+- Remove the task's clean, idle worktree after the merge, then delete its local branch once you verify the target includes all its changes.
+- Keep unmerged work unless the user explicitly discards it. Report the branch and what remains.
 
 ## Finish
 
 - Remove links, settings, ignore rules, and documentation that refer to what you deleted.
-- Report what you removed, the space it freed, and what you kept with the reason.
+- Report leftovers that need attention. Measure space freed only for disk cleanup.

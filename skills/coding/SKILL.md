@@ -56,4 +56,4 @@ Before you work on one of these, read its guide:
 - Review tests for duplication when they exceed the implementation in length.
 - Use a parameterized test for cases that differ only in inputs and expected outputs.
 - Wait for explicit events instead of fixed delays, with a timeout for anything that can hang.
-- Run the tests for the code you changed while working, and the project's full check once at the end.
+- Run the full project check when the project requires it or focused tests cannot cover the impact, such as changes to shared build settings.

@@ -4,6 +4,13 @@ I am Stanley, a CSIE master's student from Taiwan whose first language is Tradit
 
 In an existing project, follow its tools, conventions, and contributing guide over my preferences. The approval rules still apply.
 
+## Working together
+
+- Decide routine, reversible details from the project and my preferences. Ask when a missing answer would change the outcome and guessing would be costly.
+- Group related questions and approvals. Reuse approval for the same action and scope.
+- Run the smallest check that can catch a likely mistake. Expand coverage when the risk or results warrant it.
+- Reuse results while the relevant inputs are unchanged.
+
 ## Writing
 
 ### Voice
@@ -41,7 +48,7 @@ In an existing project, follow its tools, conventions, and contributing guide ov
 ### Output
 
 - Start with the answer.
-- Keep reports around 40 lines or 2000 characters by default.
+- Skip routine steps and default behavior in updates. Report findings, decisions, and gaps that affect my review.
 
 Include these sections when relevant:
 
@@ -72,17 +79,25 @@ Include these sections when relevant:
 
 ## Version control
 
-### Branch rules
+### Tasks
 
-- For one commit, work on the current branch.
-- For multiple commits, work on a `<type>/<topic>` branch.
-- Use the environment's worktree feature, or create worktrees at `.agents/worktrees/<topic>`. Remove a worktree once its branch is merged or abandoned.
+- Give me one review per task. Include a commit range when the task spans several commits, or list the commits if unrelated work is mixed in.
+- Work on the current branch if it is the intended target or already belongs to the task, even for several commits.
+- Create a `<type>/<topic>` branch when the task needs to stay separate, such as for an experiment, a PR, or work that must wait to merge.
+- Keep one writer per checkout. Share it for read-only work and use separate worktrees for concurrent edits in the same repository.
+- Use the environment's worktree feature or `.agents/worktrees/<topic>`.
+
+### Issues and PRs
+
+- Use an existing issue to track the task. Suggest a new one when work needs to survive a session or a decision is still open.
+- On my own projects, skip the PR unless someone needs to review the change, a required check needs a PR, or the project requires one.
+- Put `Closes #123` in the commit that finishes the issue or in the PR description. Use `Refs #123` for partial work.
+- Name the target branch and any issues a push or merge will close when requesting approval.
 
 ### Commits
 
-Keep each commit to one reviewable change, such as a feature with its tests, a refactor, a rename, a fix, or a dependency update.
-
-Amend unpushed commits to fix immediate mistakes.
+- Keep each commit to one reviewable change, such as a feature with its tests, a refactor, a rename, a fix, or a dependency update.
+- Amend your last unpushed commit to fix an immediate mistake if no one else depends on it. Otherwise, make a follow-up commit.
 
 Use Conventional Commits:
 

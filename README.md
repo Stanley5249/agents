@@ -43,13 +43,6 @@ bunx skills add ./skills --global --agent claude-code codex pi
 
 See [skills](docs/skills.md) and [tools](docs/tools.md) for what else I install.
 
-### Disabling skill invocation
-
-In each skill directory:
-
-- For Claude Code and Pi, set `disable-model-invocation: true` in `./SKILL.md`.
-- For Codex, set `policy.allow_implicit_invocation: false` in `./agents/openai.yaml`.
-
 ## Contributing
 
 See the [contribution guide](CONTRIBUTING.md).

@@ -2,7 +2,6 @@
 name: reviewer
 description: Use when the user asks for repeated review and revision with delegated agents.
 argument-hint: "[target] [agent or model]"
-disable-model-invocation: true
 ---
 
 # Reviewer

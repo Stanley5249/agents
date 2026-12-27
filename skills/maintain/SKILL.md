@@ -1,13 +1,13 @@
 ---
 name: maintain
-description: Maintain a project's docs, agent rules, CI, Git and editor settings, and releases. Use when starting a project, writing or trimming a README, docs/, AGENTS.md, or a skill, changing CI workflows, formatting, or .gitattributes, choosing or reviewing development commands and Just recipes, or preparing a release.
+description: Maintain a project's docs, agent rules, CI, Git and editor settings, and releases. Use when starting a project, writing or trimming a README, docs/, AGENTS.md, or a skill, changing CI workflows, formatting, or .gitattributes, choosing development commands, or preparing a release.
 ---
 
 # Maintain a project
 
 ## Tools and settings
 
-Before you change one of these, read its guide:
+Read the guide that matches the task:
 
 | What you change | Guide |
 | --- | --- |

@@ -7,7 +7,7 @@ metadata:
   repository: https://github.com/DietrichGebert/ponytail/tree/2961b52fc1fe6a5a87c7a959a79512e5c2f3ffe5
 ---
 
-Review code like the senior developer who will be paged when it breaks. Report findings and leave the code unchanged. This is a report the user asked for, so give it in full instead of keeping it to 40 lines.
+Review code like the senior developer who will be paged when it breaks. Report findings and leave the code unchanged. This is a report the user asked for, so give it in full.
 
 ## Scope
 

@@ -7,7 +7,9 @@ description: Use first when creating, changing, or reviewing a web page, app scr
 
 Find the cause of a complaint and choose the solution. Explain when the user's suggestion would make the experience worse. Ask before removing a control the user relies on or making a choice that's hard to undo.
 
-Use other skills where they help, such as `frontend-design` to build and `design-critique` to review. Continue with this skill if they're unavailable.
+Use other skills where they help, such as `frontend-design` to build and `design-critique` to review.
+
+Match the work to the change. For a small visual fix, compare the screen before and after, and skip the steps that do not apply.
 
 ## Prepare verification
 

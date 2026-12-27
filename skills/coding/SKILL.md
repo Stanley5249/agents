@@ -1,6 +1,6 @@
 ---
 name: coding
-description: Use when developing, reviewing, debugging, or testing software, including small fixes, reusable scripts, and changes to language tools or dependencies. Skip temporary scripts used only to complete another task.
+description: Use when designing, developing, reviewing, debugging, or testing software, including reusable scripts and dependencies. Skip temporary scripts used only to complete another task.
 ---
 
 # Coding

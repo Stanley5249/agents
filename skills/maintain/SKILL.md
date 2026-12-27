@@ -1,6 +1,6 @@
 ---
 name: maintain
-description: Use when setting up a project, managing branches, worktrees, commits, pushes, merges, issues, or PRs, or maintaining a README, docs, AGENTS.md, skills, CI, development commands, formatting, project settings, or releases. Skip routine checks such as git status and git diff.
+description: Use when planning or maintaining a project, including docs, AGENTS.md, skills, CI, development commands, settings, and releases. Use for branches, worktrees, commits, issues, and PRs. Skip routine Git checks.
 ---
 
 # Maintain a project

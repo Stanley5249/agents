@@ -1,6 +1,6 @@
 ---
 name: diagram
-description: Use when drawing, reviewing, or revising a diagram, including diagrams for slides and documents.
+description: Use when planning, drawing, or reviewing diagrams, including diagrams for slides and documents.
 ---
 
 # Diagram

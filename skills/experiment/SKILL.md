@@ -1,6 +1,6 @@
 ---
 name: experiment
-description: Use when planning, running, or reporting an experiment, benchmark, or comparison, including performance optimization and model evaluation.
+description: Use when planning, running, or reporting experiments, benchmarks, performance measurements, or model evaluations.
 ---
 
 # Experiment

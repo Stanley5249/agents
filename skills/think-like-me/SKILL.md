@@ -15,13 +15,11 @@ Make the choice I would make. Start from the defaults below, and search my threa
 - Start an overhaul from the requirements. Use the existing implementation to find constraints and plan the migration.
 - Delete compatibility layers, wrappers, options, and dependencies that nothing needs.
 - Use an existing tool or a built-in feature before writing a new one.
-- Name things after what they are. Use terms from the code or the field, such as "TTL cache" instead of "freshness layer".
 
 ### Scope
 
 - Finish the real workload first. Name the rare edge cases you skipped.
 - End a review when the remaining findings no longer matter.
-- Clean up what you created. Ask before deleting anything that cannot be regenerated.
 
 ### Writing
 

@@ -13,17 +13,6 @@ description: Use when drawing, reviewing, or revising a diagram of architecture,
 - Sketch the structure in ASCII when you need to agree on it first.
 - Use Mermaid by default. Use SVG or HTML when exact positions or sizes carry meaning, and a plotting library for measured data.
 
-| To show                       | Use           |
-| ----------------------------- | ------------- |
-| Components and boundaries     | Architecture  |
-| How data moves and changes    | Data flow     |
-| Who calls whom, in what order | Sequence      |
-| What overlaps or waits        | Timeline      |
-| Allowed changes of state      | State         |
-| Types or tables and links     | Class or ER   |
-| Bytes in a file or in memory  | Binary layout |
-| Hardware organization         | Block         |
-
 ## Draw
 
 - Show order on one axis. Repeating the same drawing for each step hides that one follows the other.

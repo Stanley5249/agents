@@ -23,7 +23,6 @@ Show only the names to someone without context, such as a fresh subagent, and as
 
 - Delete what nobody needs before renaming the rest.
 - Agree on one table of old and new names, then apply it in one pass.
-- Update commands, settings, files, documents, and links together.
 - Remove the old name instead of keeping an alias, unless a released version depends on it.
 
 ## Glossary

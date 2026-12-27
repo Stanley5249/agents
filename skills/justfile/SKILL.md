@@ -48,7 +48,6 @@ Before writing or changing a recipe, read the [Just repository README](https://g
 - Use one package runner per command, such as `uv run ruff` instead of `pixi run uv run ruff`.
 - Reuse existing Pixi tasks or package scripts to avoid duplicating commands.
 - Call global tools directly. Do not add recipes to install them.
-- Keep recipe output quiet while preserving failure details.
 - Pass output flags such as `--quiet` and `--output-format=concise` in recipes.
 - Use `[confirm("...")]` for irreversible operations unless the tool already asks for confirmation.
 
@@ -66,7 +65,6 @@ Before writing or changing a recipe, read the [Just repository README](https://g
 
 - Use `[env]` to override shell variables.
 - Use `[working-directory]` instead of `cd`.
-- Use `[windows]` and `[unix]` for platform-specific recipes.
 - Select PowerShell explicitly when Windows recipes require it.
 
 ## Verify changes
@@ -92,27 +90,6 @@ _just-fmt *args:
     just --fmt {{ args }}
 ```
 
-### Extend the default checks
-
-```just
-[parallel]
-check-all: check typecheck-py lint-js
-
-ci: check-all test-all
-```
-
-### Pass arguments to one test suite
-
-```just
-test: test-targets test-docs
-
-test-targets *args:
-    cargo nextest run --workspace --all-targets {{ args }}
-
-test-docs:
-    cargo test --workspace --doc
-```
-
 ### Build each document in a list
 
 ```just
@@ -126,14 +103,4 @@ build doc:
 
 [parallel]
 build-all: *(build *documents)
-```
-
-### Start an app that needs shared setup
-
-```just
-# Start the web app on the development port.
-[env("PORT", "3000")]
-[working-directory("web")]
-dev:
-    bun run src/server.ts
 ```

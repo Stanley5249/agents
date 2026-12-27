@@ -23,7 +23,6 @@ Use other skills where they help, such as `frontend-design` to build and `design
 - Define what's missing before styling individual controls. Choose a visual character that fits the work.
 - Assign palette colors to backgrounds, text, borders, accents, selection, and feedback.
 - Set a small scale for type, spacing, control sizes, corners, and elevation.
-- Decide how alignment, grouping, and contrast show what matters most.
 - Try a new design language on one representative screen before applying it elsewhere.
 - Keep visual and interaction rules that the UI cannot show in the project's UI guide. Follow the `maintain` skill when naming or moving it.
 
@@ -37,6 +36,7 @@ Use other skills where they help, such as `frontend-design` to build and `design
 
 ## Design for interaction
 
+- Find every screen that offers the same action and make them share its behavior, even when their components differ. Keep differences the task needs, such as each list's sort order.
 - Keep action targets in place as content changes. Give dynamic text room to wrap, scroll, or truncate without covering controls.
 - Preserve focus, selection, filters, and scroll position across updates when the user's task stays the same.
 - Make the main workflow usable by keyboard with visible focus and a predictable focus order.
@@ -48,5 +48,5 @@ Use other skills where they help, such as `frontend-design` to build and `design
 
 - Render realistic content and inspect the whole screen for hierarchy, spacing, alignment, and consistency.
 - Run the relevant [interaction and layout checks](references/verification.md) and the project's checks.
-- Fix problems and render again. Check other uses of any shared component you changed.
+- Fix problems and render again. Check other uses of any shared component you changed and other screens that offer the same action.
 - Show the finished screen, explain the choices that matter, and name anything you couldn't verify.

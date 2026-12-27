@@ -8,7 +8,6 @@ Choose cases that exercise the change. Watch what happens between states as well
 - Replace a short name with a long unbroken filename. Check that nearby actions stay reachable and the full name is available when needed.
 - Change a count from 9 to 100 or reveal an extra action. Check that the next click still hits the intended target.
 - Compare empty, loading, and populated views. Watch for controls that move under the pointer as data arrives.
-- Capture screenshots in the browser if HDR makes desktop captures look washed out.
 
 ## Interaction
 

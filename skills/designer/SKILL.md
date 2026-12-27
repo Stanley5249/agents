@@ -33,7 +33,7 @@ Match the work to the change. For a small visual fix, compare the screen before 
 
 ## Design for interaction
 
-- Find every screen that offers the same action and make them share its behavior, even when their components differ. Keep differences the task needs, such as each list's sort order.
+- When changing how a shared action works, check related screens for consistent behavior even if they use different components. Preserve intentional differences such as each list's sort order.
 - Keep screen-specific workflows out of shared components. Compose shared behavior with screen-level choices instead of adding page checks.
 - Keep action targets in place as content changes. Give dynamic text room to wrap, scroll, or truncate without covering controls.
 - Preserve focus, selection, filters, and scroll position across updates when the user's task stays the same.
@@ -46,5 +46,6 @@ Match the work to the change. For a small visual fix, compare the screen before 
 
 - Render realistic content and inspect the whole screen for hierarchy, spacing, alignment, and consistency.
 - Run the relevant [interaction and layout checks](references/verification.md) and the project's checks.
-- Fix problems and render again. Check other uses of any shared component you changed and other screens that offer the same action.
+- Fix problems and render again.
+- Check other uses of any shared component you changed.
 - Show the finished screen, explain the choices that matter, and name anything you couldn't verify.

@@ -1,6 +1,6 @@
 # Pixi
 
-Read the [Pixi documentation](https://pixi.prefix.dev/) before changing Pixi configuration, including manifests, features, and GitHub Actions.
+Look up settings you are not sure about in the [Pixi documentation](https://pixi.prefix.dev/).
 
 ## Run tools
 

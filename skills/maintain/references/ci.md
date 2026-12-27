@@ -1,6 +1,6 @@
 # CI workflows
 
-- Read the relevant tool and CI documentation before changing a workflow.
+- Look up action inputs and tool flags you are not sure about in their documentation.
 - Prefer dedicated GitHub Actions, especially those maintained by the tool's authors.
 - Leave out settings that an action already applies by default, such as caching or lockfile checks.
 - In Pixi projects, install tools through the `global-environments` input of `setup-pixi` instead of `pixi exec`. The action already checks the lockfile.

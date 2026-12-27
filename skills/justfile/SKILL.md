@@ -7,7 +7,7 @@ description: Use when creating, editing, or reviewing a justfile or .justfile, i
 
 Use Just to compose development tasks. Keep application logic in the CLI or a standalone script.
 
-Before writing or changing a recipe, read the [Just repository README](https://github.com/casey/just/blob/master/README.md).
+Look up syntax you are not sure about in the [Just repository README](https://github.com/casey/just/blob/master/README.md), because Just adds features often.
 
 ## Name recipes
 

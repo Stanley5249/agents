@@ -8,8 +8,7 @@ Third-party skills I find useful. Each machine can have a different set, so trea
 
 ## Design
 
-- `frontend-design` from `anthropics/skills`
-- `design-critique`, `design-system`, `accessibility-review`, and `ux-copy` from `anthropics/knowledge-work-plugins/design`
+- `impeccable` from `pbakaus/impeccable`
 
 ## Tenstorrent
 

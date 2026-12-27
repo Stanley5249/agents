@@ -1,6 +1,6 @@
 ---
 name: designer
-description: Use first when creating, changing, or reviewing a web page, app screen, or HTML dashboard. Include small fixes to alignment, spacing, or color and complaints that a UI looks rough, feels awkward, or jumps around. Skip slides and diagrams.
+description: Use first when creating, changing, or reviewing a web page, app screen, or HTML dashboard, including layout, spacing, color, and polish fixes. Skip slides and diagrams.
 ---
 
 # Designer
@@ -18,27 +18,23 @@ Match the work to the change. For a small visual fix, compare the screen before 
 - Capture the existing screen and try the main workflow so you know what to preserve.
 - Measure the available viewport in CSS pixels at the user's display scaling. Start with desktop for personal tools unless the audience uses another device more often.
 
-## Establish the design language
+## Design language
 
 - Identify who uses the screen and give their most frequent task the most space.
 - Recover the design language from the project's screens, theme, and design notes. When matching another product, study its actual screens and follow its conventions.
-- Define what's missing before styling individual controls. Choose a visual character that fits the work.
-- Assign palette colors to backgrounds, text, borders, accents, selection, and feedback.
-- Set a small scale for type, spacing, control sizes, corners, and elevation.
-- Try a new design language on one representative screen before applying it elsewhere.
-- Keep visual and interaction rules that the UI cannot show in the project's UI guide. Follow the `maintain` skill when naming or moving it.
+- Read [design language](references/design-language.md) before styling individual controls when creating a UI, filling gaps in the design language, or overhauling an inconsistent UI.
 
 ## Constrain implementation
 
-- Follow the project's stack. Default to Svelte and Bun for a new web app when they fit.
+- Follow the project's stack.
 - Reuse complete controls from the project, one component library, or the browser.
 - Keep styling and variants in shared components. Let screens arrange them.
 - Draw style values from the theme. A few CSS variables can cover a throwaway page.
-- Configure existing lint tools to reject unsupported styles where they can. Skip custom lint scripts.
 
 ## Design for interaction
 
 - Find every screen that offers the same action and make them share its behavior, even when their components differ. Keep differences the task needs, such as each list's sort order.
+- Keep screen-specific workflows out of shared components. Compose shared behavior with screen-level choices instead of adding page checks.
 - Keep action targets in place as content changes. Give dynamic text room to wrap, scroll, or truncate without covering controls.
 - Preserve focus, selection, filters, and scroll position across updates when the user's task stays the same.
 - Make the main workflow usable by keyboard with visible focus and a predictable focus order.

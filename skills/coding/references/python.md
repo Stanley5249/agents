@@ -10,6 +10,7 @@
 
 ## Tests
 
+- Write pytest functions and fixtures instead of `unittest` classes.
 - Import and call the code under test. Use `subprocess` only to test a command-line entry point, and start it directly instead of through `uv run`.
 - To run Python code in a child process, use `multiprocessing.get_context("spawn")` with a function from the test module instead of a source string. This needs pytest's default import mode.
 

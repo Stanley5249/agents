@@ -2,6 +2,7 @@
 
 ## Code
 
+- Suppress a lint with `#[expect(..., reason = "...")]` instead of `#[allow]`.
 - In `expect` messages, state the invariant, such as `expect("worker never exits before the app does")`.
 - Use a guard for synchronous cleanup and log cleanup failures inside the guard.
 - Await async cleanup in the function that owns the resource, because `Drop` cannot await or return an error.
@@ -9,6 +10,7 @@
 ## Modules and imports
 
 - Import types and traits by name.
+- Allow glob imports only for a `prelude` module or for `super::*` in a test module.
 - For functions in another module of the same crate, use the module path at the call site instead of importing the function.
 - Give each module with child files its own directory.
 - Put module documentation and child module declarations in `mod.rs`, and put definitions in named child files.

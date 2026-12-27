@@ -72,6 +72,8 @@ Include these sections when relevant:
 - Keep the browser headless unless I ask for a visible window.
 - Use `--restore <name>` only when I ask to keep a login across tasks.
 - Connect to my running browser only when I ask. Preserve my tabs and disconnect when done.
+- Use `snapshot -i` for controls and screenshots for visual checks.
+- Use `screenshot --full` when the entire page matters.
 
 ## Version control
 

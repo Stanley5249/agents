@@ -9,8 +9,6 @@
 
 ## Lint and type checking
 
-Suppress individual lint rules with `disable-next-line` and a reason.
-
 ### JavaScript and TypeScript without Svelte
 
 - Add `oxlint` and `oxlint-tsgolint` to `devDependencies`.

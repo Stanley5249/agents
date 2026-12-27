@@ -1,6 +1,6 @@
 ---
 name: slides
-description: Use when planning, drafting, building, or revising a presentation from notes, research, or a progress update.
+description: Use when planning, drafting, building, or revising a presentation.
 ---
 
 # Slides

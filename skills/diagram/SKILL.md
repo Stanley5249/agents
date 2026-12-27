@@ -1,6 +1,6 @@
 ---
 name: diagram
-description: Use when drawing, reviewing, or revising a diagram of architecture, data flow, timing, states, schemas, or hardware, including diagrams for slides and documents.
+description: Use when drawing, reviewing, or revising a diagram, including diagrams for slides and documents.
 ---
 
 # Diagram

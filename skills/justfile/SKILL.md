@@ -1,6 +1,6 @@
 ---
 name: justfile
-description: Use when creating, editing, or reviewing a justfile or .justfile, including recipe changes during project setup. Skip when only running an existing recipe.
+description: Use when creating, editing, or reviewing a justfile or .justfile. Skip when only running an existing recipe.
 ---
 
 # Justfile

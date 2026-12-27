@@ -4,7 +4,6 @@ Read the [Pixi documentation](https://pixi.prefix.dev/) before changing Pixi con
 
 ## Run tools
 
-- Use `pixi run` for tools managed by Pixi.
 - Call global tools directly instead of through `pixi exec`.
 
 ## Environments
@@ -21,9 +20,6 @@ In a workspace that uses `pyproject.toml`:
 - Add the `dev` dependency group to the default environment. Pixi installs the group's packages from PyPI.
 
 ```toml
-[dependency-groups]
-dev = ["pytest>=9.2.0,<10", "ruff>=0.17.6,<0.18", "pyrefly>=1.5.2,<2"]
-
 [tool.pixi.environments]
 default = ["dev"]
 ```

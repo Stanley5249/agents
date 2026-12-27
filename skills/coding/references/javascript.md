@@ -13,7 +13,6 @@ Suppress individual lint rules with `disable-next-line` and a reason.
 
 ### JavaScript and TypeScript without Svelte
 
-- Use type-aware Oxlint.
 - Add `oxlint` and `oxlint-tsgolint` to `devDependencies`.
 - Enable `typeAware`, `typeCheck`, and `denyWarnings` under `options` in `.oxlintrc.json`.
 

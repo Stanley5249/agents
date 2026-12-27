@@ -10,7 +10,6 @@
 
 ## Tests
 
-- Write pytest functions and fixtures instead of `unittest` classes.
 - Import and call the code under test. Use `subprocess` only to test a command-line entry point, and start it directly instead of through `uv run`.
 - To run Python code in a child process, use `multiprocessing.get_context("spawn")` with a function from the test module instead of a source string. This needs pytest's default import mode.
 
@@ -21,7 +20,6 @@ Use uv by default. Follow the [Pixi conventions](pixi.md) for Pixi projects.
 - Start new projects with `uv init --bare`. Add `--package` for packaged projects.
 - Pin the development Python version with `uv python pin <major.minor>` and commit `.python-version`.
 - Use a `src` layout for packages and put tests in `tests/`.
-- In uv projects, run tools with `uv run`.
 - Look up the latest version before editing a version constraint, or let `uv` edit it. The versions below are examples.
 
 ```toml

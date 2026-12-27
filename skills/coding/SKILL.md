@@ -19,6 +19,7 @@ Before you work on one of these, read its guide:
 ## Design
 
 - Fix a problem where it starts instead of handling it in every caller. Redesign a part when fixes keep piling up on it.
+- Share code for decisions that must change together. Leave choices that can change independently with each caller.
 - Replace old behavior and update its callers. Keep both only when a released version or the user needs the old one.
 - Handle the cases that real use reaches. Tell the user about rare ones you skipped instead of adding code for them.
 - Validate input where it enters the program, and trust it after that.
@@ -26,7 +27,6 @@ Before you work on one of these, read its guide:
 - Use the platform's defaults and standard locations before adding an environment variable or a path setting.
 - Pass values explicitly. When code has to guess, show the guess in its output.
 - Use types to rule out invalid states before adding runtime checks, such as an enum or tagged union for mutually exclusive states.
-- Centralize state transitions when only certain transitions are valid.
 
 ## Tools
 
@@ -56,4 +56,3 @@ Before you work on one of these, read its guide:
 - Review tests for duplication when they exceed the implementation in length.
 - Use a parameterized test for cases that differ only in inputs and expected outputs.
 - Wait for explicit events instead of fixed delays, with a timeout for anything that can hang.
-- Run the full project check when the project requires it or focused tests cannot cover the impact, such as changes to shared build settings.

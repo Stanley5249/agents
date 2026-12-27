@@ -3,15 +3,12 @@
 ## Code
 
 - In `expect` messages, state the invariant, such as `expect("worker never exits before the app does")`.
-- Clone a value only when another owner needs a copy. Otherwise borrow or move the value. Cloning an `Arc` or `Rc` is allowed because the clone shares the underlying value.
 - Use a guard for synchronous cleanup and log cleanup failures inside the guard.
 - Await async cleanup in the function that owns the resource, because `Drop` cannot await or return an error.
-- Suppress a lint with `#[expect(..., reason = "...")]`, not `#[allow]`.
 
 ## Modules and imports
 
 - Import types and traits by name.
-- Allow glob imports only for a `prelude` module, or for `super::*` in a test module.
 - For functions in another module of the same crate, use the module path at the call site instead of importing the function.
 - Give each module with child files its own directory.
 - Put module documentation and child module declarations in `mod.rs`, and put definitions in named child files.
@@ -49,7 +46,6 @@ allow_attributes_without_reason = "warn"
 ```
 
 - In each member's `Cargo.toml`, add `workspace = true` under `[lints]` to inherit the workspace settings.
-- If a lint does not fit the project, set the lint to `"allow"` in `[workspace.lints.clippy]`, not in Rust code.
 - Use rustfmt's defaults unless a setting has a stated reason.
 - Treat compiler, Clippy, and rustdoc warnings as errors in CI.
 
@@ -57,12 +53,6 @@ allow_attributes_without_reason = "warn"
 
 - Declare the toolchain and required components in `rust-toolchain.toml`.
 - Prefer stable Rust. Pin a toolchain when a required feature or regression warrants it.
-
-```toml
-[toolchain]
-channel = "stable"
-components = ["rustfmt", "clippy"]
-```
 
 ## Tools
 

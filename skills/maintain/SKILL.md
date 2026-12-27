@@ -42,5 +42,4 @@ Use the `justfile` skill to write or review recipes.
 - Write what readers need and cannot reliably recover from the project.
 - Prefer fixing the interface or adding a check when that removes the need for instructions.
 - Keep each fact in one place. Repeat a short, stable fact when it saves a lookup.
-- Rewrite the affected section when behavior changes. Remove obsolete guidance.
 - Keep the user's wording when editing their text, and leave out what they deleted.

@@ -11,7 +11,7 @@ Use the first option that works:
 ## Decide what to write
 
 - Add a rule only when agents get something wrong without it. Delete rules that fail this test.
-- Trust the agent's default behavior. Too many warnings make agents slow and overly careful.
+- Keep explicit preferences, workflows, and approval limits even without a past mistake.
 - Write the general lesson behind an incident. Leave out one-time requests and the incident itself.
 - Give the goal and the constraints instead of a fixed procedure.
 - Say what to do instead of what to avoid.

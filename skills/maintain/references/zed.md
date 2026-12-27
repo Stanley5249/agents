@@ -18,17 +18,7 @@
   {
     "prettier": { "allowed": false },
     "languages": {
-      "JavaScript": { "formatter": { "language_server": { "name": "oxfmt" } } },
-      "TypeScript": { "formatter": { "language_server": { "name": "oxfmt" } } },
-      "TSX": { "formatter": { "language_server": { "name": "oxfmt" } } },
-      "Svelte": { "formatter": { "language_server": { "name": "oxfmt" } } },
-      "JSON": { "formatter": { "language_server": { "name": "oxfmt" } } },
-      "JSONC": { "formatter": { "language_server": { "name": "oxfmt" } } },
-      "HTML": { "formatter": { "language_server": { "name": "oxfmt" } } },
-      "CSS": { "formatter": { "language_server": { "name": "oxfmt" } } },
-      "YAML": { "formatter": { "language_server": { "name": "oxfmt" } } },
-      "TOML": { "formatter": { "language_server": { "name": "oxfmt" } } },
-      "Markdown": { "formatter": { "language_server": { "name": "oxfmt" } } }
+      "JSONC": { "formatter": { "language_server": { "name": "oxfmt" } } }
     }
   }
   ```

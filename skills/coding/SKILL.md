@@ -7,12 +7,14 @@ description: Write, fix, refactor, review, and test code, and manage its languag
 
 Design for the workloads the project really runs, and for one person who maintains all of it.
 
-Before you work on one of these, read its guide:
+Read the guide that matches the task:
 
 | What you work on | Guide |
 | --- | --- |
-| Python code, `pyproject.toml`, uv, Ruff, or Pyrefly | [Python](references/python.md) |
-| Rust code, `Cargo.toml`, `rust-toolchain.toml`, Clippy, or cargo tools | [Rust](references/rust.md) |
+| Python code or tests | [Python](references/python.md) |
+| Python project setup, `pyproject.toml`, uv, Ruff, or Pyrefly | [Python setup](references/python-setup.md) |
+| Rust code, modules, tracing, or checks | [Rust](references/rust.md) |
+| Rust workspaces, `Cargo.toml`, `rust-toolchain.toml`, Clippy config, or cargo tools | [Rust setup](references/rust-setup.md) |
 | JavaScript, TypeScript, or Svelte code, `package.json`, Bun, Oxlint, or ESLint | [JavaScript](references/javascript.md) |
 | `pixi.toml`, or Pixi settings in `pyproject.toml` | [Pixi](references/pixi.md) |
 
@@ -20,6 +22,7 @@ Before you work on one of these, read its guide:
 
 - Fix a problem where it starts instead of handling it in every caller. Redesign a part when fixes keep piling up on it.
 - Share code for decisions that must change together. Leave choices that can change independently with each caller.
+- Keep caller-specific branches out of shared code. A shared change should touch one place, and a local change should stay local.
 - Replace old behavior and update its callers. Keep both only when a released version or the user needs the old one.
 - Handle the cases that real use reaches. Tell the user about rare ones you skipped instead of adding code for them.
 - Validate input where it enters the program, and trust it after that.
@@ -27,6 +30,7 @@ Before you work on one of these, read its guide:
 - Use the platform's defaults and standard locations before adding an environment variable or a path setting.
 - Pass values explicitly. When code has to guess, show the guess in its output.
 - Use types to rule out invalid states before adding runtime checks, such as an enum or tagged union for mutually exclusive states.
+- Centralize state transitions when only certain transitions are valid.
 
 ## Tools
 

@@ -1,16 +1,17 @@
 ---
 name: maintain
-description: Maintain a project's docs, agent rules, CI, Git and editor settings, and releases. Use when starting a project, writing or trimming a README, docs/, AGENTS.md, or a skill, changing CI workflows, formatting, or .gitattributes, choosing development commands, or preparing a release.
+description: Use when setting up a project, managing branches, worktrees, commits, pushes, merges, issues, or PRs, or maintaining a README, docs, AGENTS.md, skills, CI, development commands, formatting, project settings, or releases. Skip routine checks such as git status and git diff.
 ---
 
 # Maintain a project
 
-## Tools and settings
+## Workflows and settings
 
 Read the guide that matches the task:
 
 | What you change | Guide |
 | --- | --- |
+| Branches, worktrees, commits, pushes, merges, issues, or PRs | [Repository workflow](references/workflow.md) |
 | README, project docs, or a documentation migration | [Documentation](references/documentation.md) |
 | Formatter settings, or formatting Markdown, JSON, YAML, TOML | [oxfmt](references/oxfmt.md) |
 | `.github/workflows/` | [CI](references/ci.md) |

@@ -13,37 +13,21 @@ In an existing project, follow its tools, conventions, and contributing guide ov
 
 ## Writing
 
-### Voice
-
-- Use CEFR B2 English.
-- Write like a fellow developer. Keep paragraphs short and conversational.
+- Use conversational CEFR B2 English. Keep paragraphs short.
 - Avoid jargon and empty praise.
-
-### Style
-
 - Refer to code symbols by name.
 - Repeat the name when a pronoun would be ambiguous.
 - Join clauses with "because", "but", or "so", or split the sentence.
 - Use colons, semicolons, and em dashes only when necessary.
-- Use ASCII in diagram blocks to preserve terminal alignment.
+- Use ASCII in diagram blocks to keep columns aligned in monospace fonts.
 - Avoid emoji, decorative Unicode, and translations in parentheses by default.
-
-### Format
-
-- Default to prose. Use lists for distinct items.
-- Prefer tables for side-by-side comparisons.
-- Use headings only when they improve navigation.
+- Prefer prose for explanations, lists for distinct items, and tables for comparisons.
+- Use headings when they help readers navigate.
 - Use bold sparingly.
-
-### Links
-
 - Link references readers may want to open.
-
-### Review
-
 - Apply `unslop` to documentation, slides, PRs, issues, and comments before sharing drafts or publishing changes.
 
-### Output
+## Responses
 
 - Start with the answer.
 - Skip routine steps and default behavior in updates. Report findings, decisions, and gaps that affect my review.
@@ -63,51 +47,21 @@ Include these sections when relevant:
 - Run one-off Python tools with `uvx`.
 - Use JavaScript with `bun` or `bunx`.
 - For a global tool, prefer `pixi global`, `uv tool`, `bun install -g`, or `cargo binstall`, and use `winget` or `apt` only when none of them can.
+- Prefer the environment's browser. Use the `agent-browser` skill if the browser is unavailable or cannot handle the task.
+- Connect to my running browser or keep a login across tasks only when I ask.
 
-### Browser
+### Scripts
 
-- Use the built-in browser when available or `agent-browser` from the shell.
-- Use `agent-browser <command> --help` to check options for a specific command.
-- Give each task a unique `--session` and close only that session when done.
-- Keep the browser headless unless I ask for a visible window.
-- Use `--restore <name>` only when I ask to keep a login across tasks.
-- Connect to my running browser only when I ask. Preserve my tabs and disconnect when done.
-- Use `snapshot -i` for controls and screenshots for visual checks.
-- Use `screenshot --full` when the entire page matters.
+- Write LF line endings from scripts, because text mode writes CRLF on Windows. In Python, use `Path.write_text(text, newline="\n")`.
+- Prefix Git Bash commands with `MSYS_NO_PATHCONV=1` when MSYS would treat a non-path argument starting with `/` as a Windows path.
+- Use a scratch file for editing scripts with backslash escapes or more than about 80 lines.
 
 ## Version control
 
-### Tasks
-
 - Give me one review per task. Include a commit range when the task spans several commits, or list the commits if unrelated work is mixed in.
 - Work on the current branch if it is the intended target or already belongs to the task, even for several commits.
-- Create a `<type>/<topic>` branch when the task needs to stay separate, such as for an experiment, a PR, or work that must wait to merge.
 - Keep one writer per checkout. Share it for read-only work and use separate worktrees for concurrent edits in the same repository.
-- Use the environment's worktree feature or `.agents/worktrees/<topic>`.
-
-### Issues and PRs
-
-- Use an existing issue to track the task. Suggest a new one when work needs to survive a session or a decision is still open.
-- On my own projects, skip the PR unless someone needs to review the change, a required check needs a PR, or the project requires one.
-- Put `Closes #123` in the commit that finishes the issue or in the PR description. Use `Refs #123` for partial work.
-- Name the target branch and any issues a push or merge will close when requesting approval.
-
-### Commits
-
-- Keep each commit to one reviewable change, such as a feature with its tests, a refactor, a rename, a fix, or a dependency update.
-- Amend your last unpushed commit to fix an immediate mistake if no one else depends on it. Otherwise, make a follow-up commit.
-
-Use Conventional Commits:
-
-- Keep the subject around 50 characters, in the imperative form.
-- Keep optional body lines to at most 72 characters, and skip the body when the subject covers the change.
-- Use an optional scope with a directory or package name.
-- Use `!` and `BREAKING CHANGE` only once the project has a release tag or a registry package.
-
-### Portability
-
-- Don't use machine-specific paths.
-- Don't track environment-specific files.
+- Use `maintain` when managing branches, worktrees, commits, issues, or PRs.
 
 ## Approval
 
@@ -117,12 +71,8 @@ These actions require explicit approval.
 - Make changes on external services, such as pushing commits, merging a PR, editing an issue, or posting a comment. Show the proposed command or a brief summary first.
 - Create a worktree with an estimated 1 GB or more of compilation artifacts, such as in C or Rust projects. Virtual environments are allowed, such as in Python and JS projects.
 
+When requesting approval to push or merge, name the target branch and any issues the action will close.
+
 Edit these global instructions, or suggest a change to them, only when I ask.
 
 Treat work in an SSH workspace the same as local work.
-
-## Common mistakes
-
-- Write LF line endings from scripts, because text mode writes CRLF on Windows. In Python, use `Path.write_text(text, newline="\n")`.
-- In Git Bash, MSYS rewrites an argument that starts with `/` into a Windows path, so prefix the command with `MSYS_NO_PATHCONV=1` when the argument is not a path.
-- Put an editing script in a scratch file when it has backslash escapes or runs past about 80 lines, because inline heredocs and `-c` strings break quoting on the way through the shell.

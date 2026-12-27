@@ -1,6 +1,6 @@
 ---
 name: coding
-description: Write, fix, refactor, review, and test code, and manage its language tools and dependencies. Use when working in Python, Rust, JavaScript, TypeScript, Svelte, or any other language, or when changing files such as pyproject.toml, pixi.toml, Cargo.toml, or package.json, even for a small fix.
+description: Use when developing, reviewing, debugging, or testing software, including small fixes, reusable scripts, and changes to language tools or dependencies. Skip temporary scripts used only to complete another task.
 ---
 
 # Coding

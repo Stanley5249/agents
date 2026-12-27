@@ -1,6 +1,6 @@
 ---
 name: maintain
-description: Use when planning or maintaining a project, including docs, AGENTS.md, skills, CI, development commands, settings, and releases. Use for branches, worktrees, commits, issues, and PRs. Skip routine Git checks.
+description: Use when planning or maintaining project setup, docs, AGENTS.md, skills, CI, development commands, settings, or releases. Use for branches, worktrees, commits, issues, and PRs. Skip routine Git checks.
 ---
 
 # Maintain a project

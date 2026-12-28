@@ -12,8 +12,6 @@
 - Import types and traits by name.
 - Allow glob imports only for a `prelude` module or for `super::*` in a test module.
 - For functions in another module of the same crate, use the module path at the call site instead of importing the function.
-- Give each module with child files its own directory.
-- Put module documentation and child module declarations in `mod.rs`, and put definitions in named child files.
 - When tests take more space than the code they test, move the tests to `<module>/tests.rs`. Declare the test module with `#[cfg(test)] mod tests;`.
 
 ## Tracing

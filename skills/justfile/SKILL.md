@@ -5,72 +5,61 @@ description: Use when planning or working on Just recipes or justfiles. Skip whe
 
 # Justfile
 
-Use Just to compose development tasks. Keep application logic in the CLI or a standalone script.
+Keep application logic in CLIs or scripts. Check uncertain syntax in the [Just README](https://github.com/casey/just/blob/master/README.md).
 
-Look up syntax you are not sure about in the [Just repository README](https://github.com/casey/just/blob/master/README.md), because Just adds features often.
+## Names
 
-## Name recipes
+- Use `set default-list` and describe each recipe.
+- Use standard names like `fmt`, `fix`, `lint`, `typecheck`, `test`, `check` and `build`.
+- Use `dev` and `prod` for startup with shared setup.
+- Name custom tasks with verb and object, like `gen-docs`.
+- Prefix private helpers with `_` instead of `[private]`. Name shared tool helpers after the tool, like `_ruff`.
+- Suffix by tool, language or suite, like `_fmt-rust`, `lint-js` or `test-e2e`.
+- Use `-all` for broader variants like `check-all`.
 
-- Use `set default-list` and give each recipe a description.
-- Use conventional names such as `fmt`, `fix`, `lint`, `typecheck`, `test`, `check`, and `build`.
-- Use `dev` and `prod` for startup that requires shared setup.
-- Name custom recipes with a verb and object, such as `gen-docs`.
-- Prefix private helpers with `_` instead of using `[private]`.
-- Name shared tool helpers after the tool, such as `_ruff`, `_oxfmt`, or `_just-fmt`.
-- Use suffixes for tools, languages, or test suites, such as `_fmt-rust`, `lint-js`, or `test-e2e`.
-- Use `-all` for broader variants of a default task, such as `check-all`.
+## Checks
 
-## Define development tasks
+- Reserve `fmt` for formatting. Run it before lint fixes in `fix`.
+- Keep `check` fast and `ci` comprehensive, including slow tests. Make both non-interactive.
+- Check formatting with `fmt`'s tools.
+- Leave sources unchanged in `lint`, `typecheck`, `check` and `test`.
+- Fail on lint warnings when supported.
 
-- Reserve `fmt` for formatting.
-- Run `fmt` before applying linter fixes in `fix`.
-- Keep `check` fast.
-- Keep `check` and `ci` non-interactive.
-- Check formatting with the same tools used by `fmt`.
-- Leave source files unchanged in `lint`, `typecheck`, `check`, and `test`.
-- Treat lint warnings as errors when supported.
-- Use `ci` for the full set of checks, including slower tests.
+## Composition
 
-## Share commands
-
-- Extract a private helper when recipes share a command or need to pin a tool version.
-- Use recipe dependencies instead of calling `just` recursively, except for `just --fmt`.
+- Extract private helpers for shared commands or version pins.
+- Use dependencies over recursive `just` except `just --fmt`.
 - Prefer native lists and mapped dependencies for fixed inputs.
-- Opt in to unstable features when they help.
-- Use `[parallel]` for independent recipes that do not write the same files.
-- Move control flow and process management into scripts.
-- Call tools directly from scripts.
+- Enable useful unstable features.
+- Use `[parallel]` for independent recipes with disjoint writes.
+- Move control flow and process management to scripts that call tools directly.
 
-## Run tools
+## Tools
 
-- Run project tools through their package manager, such as `uv run` or `bun run`.
-- Reserve `uvx` and `bunx` for undeclared tools.
-- Use one package runner per command, such as `uv run ruff` instead of `pixi run uv run ruff`.
-- Reuse existing Pixi tasks or package scripts to avoid duplicating commands.
-- Call global tools directly. Do not add recipes to install them.
-- Pass output flags such as `--quiet` and `--output-format=concise` in recipes.
-- Use `[confirm("...")]` for irreversible operations unless the tool already asks for confirmation.
+- Reuse Pixi tasks or package scripts.
+- Use one package runner per command, like `uv run ruff`. Reserve `uvx` and `bunx` for undeclared tools.
+- Call global tools directly. Skip install recipes.
+- Set output flags like `--quiet` and `--output-format=concise` in recipes.
+- Use `[confirm("...")]` for irreversible actions unless already confirmed by the tool.
 
-## Pass arguments
+## Arguments
 
-- Let the CLI parse complex arguments.
-- Use `[arg(...)]` with a default for simple named options.
-- Use `*args` for simple flags in private helpers or individual test suites. `{{ args }}` can lose argument boundaries.
-- Keep aggregate recipes free of parameters.
-- Run variadic recipes separately because they can consume subsequent recipe names.
-- Double-quote scalar substitutions such as `"{{ parameter }}"` for PowerShell and `sh`.
-- Migrate recipes that rely on `positional-arguments`, `quote(args)`, or `-CommandWithArgs` to direct CLI calls.
+- Let CLIs parse complex arguments. Replace `positional-arguments`, `quote(args)` and `-CommandWithArgs` with direct CLI calls.
+- Use `[arg(...)]` with defaults for simple named options.
+- Limit `*args` to simple flags in private helpers or individual test suites. `{{ args }}` can lose argument boundaries.
+- Keep aggregates parameterless.
+- Run variadic recipes separately. They can consume later recipe names.
+- Double-quote scalar substitutions like `"{{ parameter }}"` for PowerShell and `sh`.
 
-## Configure the environment
+## Environment
 
-- Use `[env]` to override shell variables.
-- Use `[working-directory]` instead of `cd`.
-- Select PowerShell explicitly when Windows recipes require it.
+- Override shell variables with `[env]`.
+- Use `[working-directory]` over `cd`.
+- Select PowerShell explicitly when needed on Windows.
 
-## Verify changes
+## Verify
 
-- Check formatting with `just --fmt --check`.
-- Review the public commands with `just --list`.
+Run `just --fmt --check` and review `just --list`.
 
 ## Examples
 

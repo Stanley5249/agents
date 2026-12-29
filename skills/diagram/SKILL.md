@@ -15,8 +15,8 @@ description: Use when planning, drawing, or reviewing diagrams, including diagra
 
 ## Draw
 
-- Show order on one axis. Repeating the same drawing for each step hides that one follows the other.
-- Keep separate things visibly separate, so three programs do not look like one long bar.
+- Show the order of events on one axis.
+- Keep separate things visibly separate.
 - Draw lengths and sizes in proportion to their values, or say that they are not to scale.
 - Place comparable paths side by side, and keep each part in the same place across related diagrams.
 - Group parts by what owns or runs them. Avoid crossing lines and unneeded nesting.
@@ -42,6 +42,5 @@ description: Use when planning, drawing, or reviewing diagrams, including diagra
 
 ## Review
 
-- Render the diagram at its final size and look at it.
-- Check that someone new to the system can say what it shows without your explanation.
+- Check the rendered diagram at its final size. Can a new reader say what it shows without your explanation?
 - Compare names, arrows, and boundaries with the source.

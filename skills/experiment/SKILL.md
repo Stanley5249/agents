@@ -7,7 +7,7 @@ description: Use when planning, running, or reporting experiments, benchmarks, p
 
 ## Plan
 
-- Write down the question and which result would change the decision. Skip the experiment if no result would.
+- Write down the question and what result would change the decision. Skip the experiment if none would.
 - Start from the defaults of an established project when it already solves the task.
 - Run the cheapest check that can expose each likely mistake before a long run.
 - Stop when the question is answered or the time budget is spent.
@@ -15,7 +15,7 @@ description: Use when planning, running, or reporting experiments, benchmarks, p
 ## Compare
 
 - Define the baseline by its commit and settings, and use the same one throughout.
-- Change one condition at a time. When several differ, say which.
+- Change one condition at a time. If several differ, say which.
 - Judge the result by what the user experiences from start to finish. Use small benchmarks to find the cause.
 - Measure startup and the first run separately from later runs.
 - Repeat a run when the difference could be noise.

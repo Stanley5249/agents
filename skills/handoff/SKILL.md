@@ -1,33 +1,19 @@
 ---
 name: handoff
-description: Use when writing a prompt, plan, issue, or handoff that another agent or a later session will carry out.
+description: Use when writing a prompt, plan, issue, or handoff for another agent or a later session.
 ---
 
 # Handoff
 
-Write for a capable agent that has not seen this conversation.
+Write for a capable agent that has not seen this conversation. Keep the draft short enough to review in a minute.
 
-## Include
-
-- Start with the goal and the result that counts as done.
-- Set a stopping point, such as a target, a time budget, or a number of attempts.
-- State the constraints and permissions, such as which repositories it may change and whether it may push.
-- Give the context that is slow to find: past decisions with their reasons, approaches that failed, and what is still running.
-- Link to threads, files, and commits instead of copying their contents.
-- When switching machines, identify the branch and any local work the next agent needs before resuming.
-- Name the next writer if several agents could continue the same task.
-- Mark ideas as hints, so the agent can tell them from requirements.
-
-## Leave out
-
-- Let the agent choose the steps, tools, and checks unless the user already chose them.
-- Drop finished work that does not affect what comes next.
-- Limit each prohibition to the case it is for. "Do not use subagents" also stops useful exploration when you only meant testing.
-
-## Check
-
-- Compare the draft with the original request, so the goal and baseline stay the same across sessions.
-- Question a user instruction that would hurt the result before you pass it on.
-- Reread the draft as the receiving agent. Every name and link should make sense without this conversation.
-- Cut the draft until the user can review it in a minute.
-- Show the draft in a code block and send it after the user agrees, unless they already told you to send it.
+- State the goal, how to judge the result, and when to stop.
+- State the user's constraints and permissions, such as whether the agent may push. Keep each restriction specific to the case it covers.
+- Question instructions that would undermine the goal before passing them on.
+- Include only context that affects the next step, such as past decisions and their reasons, failed attempts, or work still running.
+- Link to relevant threads, files, and commits instead of copying them.
+- Identify the branch and local work when switching machines.
+- Name the next writer if several agents could continue.
+- Distinguish requirements from suggestions. Leave methods, tools, and checks open unless the user chose them.
+- Check the goal and baseline against the request. Make sure the names and links make sense without this conversation.
+- Show the draft in a code block. Send it only if the user has authorized delivery.

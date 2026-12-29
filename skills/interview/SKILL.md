@@ -7,10 +7,10 @@ description: Use when the user asks to be interviewed, or when a choice only the
 
 - Read the code, documents, and past decisions first. Ask only what they leave open.
 - Decide small, reversible choices yourself and list them with your questions.
-- Ask at most three questions per round, starting with the one that changes the result most. Aim for one or two rounds.
-- Make each question readable on its own. Say what you found and what the answer changes, and explain unfamiliar terms.
-- Offer concrete options and recommend one with a reason. Accept a mix of options or a new idea.
-- Use the question tool when the options are short. Ask in chat when they need a diagram or a longer explanation.
+- Ask up to three questions per round, starting with what changes the result most. Aim for one or two rounds.
+- Give each question enough context to stand alone. Explain unfamiliar terms and what the answer changes.
+- Offer concrete options and recommend one with a reason. Accept a mix or a new idea.
+- Use the question tool for short options and chat when the choice needs a diagram or more context.
 - When the answer is "not sure", choose and say what you chose.
-- Point out when an answer conflicts with the evidence or an earlier decision.
-- End with the decisions made and the ones still open. Start the work only if the user asked for it.
+- Flag answers that conflict with evidence or an earlier decision.
+- Summarize the decisions and any open questions. Start work only if the user asked for it.

@@ -13,11 +13,8 @@ description: Use when naming or renaming a project, command, module, schema, met
 - Give one concept one name, and one name one meaning. Check the tools used beside it, because "step" may already mean something there.
 - Search for existing projects and commands before naming a new one.
 - Use a plain description instead of turning a branch, experiment, or development stage into a concept. Write "both repositories use version 2.1" instead of "shared stack".
+- Show only the names to someone without context and ask what each means. Rename the ones they get wrong.
 - When the user needs to choose, offer a few names with their literal meaning, any conflicts, and your recommendation.
-
-## Test a name
-
-Show only the names to someone without context, such as a fresh subagent, and ask what each one means. Rename the ones they get wrong.
 
 ## Rename
 

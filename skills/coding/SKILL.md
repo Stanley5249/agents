@@ -9,14 +9,10 @@ Design for the workloads the project really runs, and for one person who maintai
 
 Read the guide that matches the task:
 
-| What you work on | Guide |
-| --- | --- |
-| Python code or tests | [Python](references/python.md) |
-| Python project setup, `pyproject.toml`, uv, Ruff, or Pyrefly | [Python setup](references/python-setup.md) |
-| Rust code, modules, tracing, or checks | [Rust](references/rust.md) |
-| Rust workspaces, `Cargo.toml`, `rust-toolchain.toml`, Clippy config, or cargo tools | [Rust setup](references/rust-setup.md) |
-| JavaScript, TypeScript, or Svelte code, `package.json`, Bun, Oxlint, or ESLint | [JavaScript](references/javascript.md) |
-| `pixi.toml`, or Pixi settings in `pyproject.toml` | [Pixi](references/pixi.md) |
+- [Python](references/python.md)
+- [Rust](references/rust.md)
+- [JavaScript](references/javascript.md)
+- [Pixi](references/pixi.md)
 
 ## Design
 

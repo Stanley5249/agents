@@ -29,8 +29,8 @@ Use the first option that works:
 ## Write a skill
 
 - Look for an existing skill to extend first.
-- Keep skill descriptions short and avoid trigger overlap. State what the skill does and when to load it in words the user would say, including key file names such as `README.md`.
-- Keep what every use needs in `SKILL.md`. Move setup and rare workflows to references, and say which file or task needs each one.
+- Describe when to use the skill in the user's words. Keep it short and include key file names such as `README.md`.
+- Keep common instructions in `SKILL.md`. Move setup and rare workflows to references and link to them by file or task.
 - Keep the workflow in the skill and the project's standards in the project.
 - Check what the skill encourages overall. A skill full of recipe examples makes agents add recipes.
 

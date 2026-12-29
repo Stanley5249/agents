@@ -43,7 +43,7 @@ See [skills](docs/skills.md) and [tools](docs/tools.md) for what else I install.
 
 ## Contributing
 
-See the [contribution guide](CONTRIBUTING.md).
+See the [contribution guide](CONTRIBUTING.md) and [skill dependencies](docs/architecture.md).
 
 ## License
 

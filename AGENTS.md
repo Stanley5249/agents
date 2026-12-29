@@ -7,11 +7,11 @@ Follow the [contribution guide](CONTRIBUTING.md) for commits.
 ### Scope
 
 - Put rules that apply to most tasks in `global/AGENTS.md`.
-- Skills are for specific topics and instructions.
+- Keep [skill dependencies](docs/architecture.md) unchanged unless I explicitly approve a change.
 
 ### Skills
 
-- Descriptions should say when to load each skill.
+- Describe when to use each skill as if it were the only one installed.
 - Use relative paths for references and scripts.
 - Record the upstream commit in `metadata.repository` for adapted skills.
 - Preserve upstream instructions unless a local requirement calls for a change.

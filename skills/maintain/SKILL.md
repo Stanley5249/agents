@@ -35,8 +35,6 @@ For a new project, read the Git guide too.
 - Let maintenance scripts ask for confirmation before deleting data.
 - Skip the justfile if the project has no shared development tasks.
 
-Use the `justfile` skill to write or review recipes.
-
 ## Documentation
 
 - Get approval before writing extensive documentation.

@@ -14,21 +14,21 @@ description: Use when planning, creating, reviewing, or revising presentations.
 - Identify the audience, what they already know, and what they should understand or decide.
 - Start from what the audience heard last time. Leave out versions and internal names that came and went since then.
 - Use earlier talks the presenter liked as examples.
-- Check past decisions about the talk before proposing a change.
-- Draft the presenter's plan first, then suggest improvements. If there is no plan, propose an outline.
+- Check past decisions before suggesting changes.
+- Draft the presenter's plan before suggesting improvements. Propose an outline if there is no plan.
 - Ask about the point you are least sure of and keep working on the rest.
 
 ## Draft in Markdown
 
 - Separate slides with `---` on its own line, with a blank line before and after it.
-- Describe what the audience should notice in each figure and recommend one way to show it. Use the `diagram` skill for diagrams.
+- Describe what the audience should notice in each figure and recommend one way to show it.
 - Take terms from the project's glossary, paper, specification, or code.
 - Verify each measurement against its source, and check that the presenter can explain it.
 
 ## Build and review
 
 - Record the presenter's decisions in one brief on the deck branch and update it when a decision changes.
-- Agree on the direction first, then review two or three slides at a time. Suggest improvements for each slide and keep a list of what was deferred.
+- Agree on the direction first. Review two or three slides at a time, suggest changes for each, and track deferred work.
 - Keep a dev server running during the review, and commit after the presenter accepts a change.
 - When a slide is confusing, try a better title, order, or figure before adding text.
 - Ask before changing the argument or removing evidence that the conclusion needs.

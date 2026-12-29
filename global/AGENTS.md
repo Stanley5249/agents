@@ -47,7 +47,6 @@ Include these sections when relevant:
 - Run one-off Python tools with `uvx`.
 - Use JavaScript with `bun` or `bunx`.
 - For a global tool, prefer `pixi global`, `uv tool`, `bun install -g`, or `cargo binstall`, and use `winget` or `apt` only when none of them can.
-- Prefer the environment's browser. Use the `agent-browser` skill if the browser is unavailable or cannot handle the task.
 - Connect to my running browser or keep a login across tasks only when I ask.
 
 ### Scripts
@@ -61,7 +60,6 @@ Include these sections when relevant:
 - Give me one review per task. Include a commit range when the task spans several commits, or list the commits if unrelated work is mixed in.
 - Work on the current branch if it is the intended target or already belongs to the task, even for several commits.
 - Keep one writer per checkout. Share it for read-only work and use separate worktrees for concurrent edits in the same repository.
-- Use `maintain` when managing branches, worktrees, commits, issues, or PRs.
 
 ## Approval
 

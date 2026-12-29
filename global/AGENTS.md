@@ -52,7 +52,6 @@ Include these sections when relevant:
 ### Scripts
 
 - Write LF line endings from scripts, because text mode writes CRLF on Windows. In Python, use `Path.write_text(text, newline="\n")`.
-- Prefix Git Bash commands with `MSYS_NO_PATHCONV=1` when MSYS would treat a non-path argument starting with `/` as a Windows path.
 - Use a scratch file for editing scripts with backslash escapes or more than about 80 lines.
 
 ## Version control

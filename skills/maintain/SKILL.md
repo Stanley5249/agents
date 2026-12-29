@@ -41,4 +41,6 @@ For a new project, read the Git guide too.
 - Write what readers need and cannot reliably recover from the project.
 - Prefer fixing the interface or adding a check when that removes the need for instructions.
 - Keep each fact in one place. Repeat a short, stable fact when it saves a lookup.
-- Keep the user's wording when editing their text, and leave out what they deleted.
+- Match the user's own examples. Prefer revising a sentence to adding one.
+- Keep the user's wording and respect their deletions. Limit edits to approved text to the requested change.
+- Leave passing mentions unlinked. Link only to resources readers can open.

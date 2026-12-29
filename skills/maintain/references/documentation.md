@@ -7,7 +7,7 @@
 - Prefer a runnable example for common tasks. Explain any assumptions the example cannot show.
 - Keep constraints that span modules, reasons a tempting alternative failed and limits on what evidence proves.
 - Leave task progress, temporary plans and experiment logs outside permanent guides. Keep a roadmap only when someone maintains it for readers.
-- Link only to resources readers can open. A fresh checkout should make sense without local artifacts or private discussions.
+- Make the guide usable from a fresh checkout without local artifacts or private discussions.
 
 ## Choose a home
 
@@ -30,7 +30,6 @@ Use the smallest existing section that answers the question. Split a guide when 
 - Use the project name as the README title. Default to "Contributing" and "Agent instructions" for the corresponding guides.
 - Show a common task early in the README. Give prerequisites and installation links where readers need them.
 - Link to deeper guides by task. Add a nested README only when a directory needs its own navigation.
-- Follow the [agent instructions guide](agent-instructions.md) for agent rules and the [release guide](release.md) for changelogs.
 
 ## Migrate existing guides
 

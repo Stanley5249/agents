@@ -7,21 +7,21 @@ description: Use when planning, drawing, or reviewing diagrams, including diagra
 
 ## Plan
 
-- Decide what the reader should see, then choose the view that shows it. Use a sentence, list, or table when it works as well.
-- Read the source before drawing an existing system. Mark parts that are only proposed.
-- Keep one level of detail per diagram. Split a diagram that needs two.
-- Sketch the structure in ASCII when you need to agree on it first.
-- Use Mermaid by default. Use SVG or HTML when exact positions or sizes carry meaning, and a plotting library for measured data.
+- Choose the view that makes the point clear. Prefer prose, lists or tables when equally effective.
+- Check existing systems against source. Mark proposals.
+- Split levels of detail across diagrams.
+- Sketch in ASCII when agreement is needed first.
+- Default to Mermaid. Use SVG or HTML for meaningful geometry and plotting libraries for measurements.
 
 ## Draw
 
-- Show the order of events on one axis.
-- Keep separate things visibly separate.
-- Draw lengths and sizes in proportion to their values, or say that they are not to scale.
-- Place comparable paths side by side, and keep each part in the same place across related diagrams.
-- Group parts by what owns or runs them. Avoid crossing lines and unneeded nesting.
-- Keep interesting technical details when they fit. Improve the layout before removing them.
-- Name parts as the code does. Put each label beside its part, and drop labels that repeat the title or text.
+- Order events along one axis.
+- Separate distinct items visually.
+- Scale lengths and sizes proportionally or mark them "not to scale".
+- Compare paths side by side. Keep positions stable across diagrams.
+- Group by ownership or execution. Minimize crossings and nesting.
+- Improve layout before cutting useful technical detail.
+- Put code names beside the parts they label. Avoid repeating surrounding text.
 
 | Shape or line     | Meaning                                |
 | ----------------- | -------------------------------------- |
@@ -37,10 +37,10 @@ description: Use when planning, drawing, or reviewing diagrams, including diagra
 
 ## Color
 
-- Start in gray. Add a color only for a difference the reader needs to notice, and give it one meaning.
-- When comparing two designs, leave kept parts in the default color, and use yellow for changed parts and green for new ones.
+- Start gray. Highlight only differences readers need to notice. Give each color one meaning.
+- Compare designs with unchanged parts in the default color, changes in yellow and additions in green.
 
 ## Review
 
-- Check the rendered diagram at its final size. Can a new reader say what it shows without your explanation?
-- Compare names, arrows, and boundaries with the source.
+- Check readability without narration at final rendered size.
+- Verify names, arrows and boundaries against source.

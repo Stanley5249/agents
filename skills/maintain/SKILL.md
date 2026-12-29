@@ -10,15 +10,21 @@ For audits, offer changes for me to choose. Make requested changes directly.
 Read only the relevant guides:
 
 - [Git workflow, issues and PRs](references/workflow.md)
-- [Development commands and Just recipe selection](references/commands.md)
 - [README and project docs](references/documentation.md)
 - [AGENTS.md, CLAUDE.md, skills and repeated agent mistakes](references/agent-instructions.md)
-- [New projects, .gitattributes and .gitignore](references/git.md)
+- [New projects, licenses, .gitattributes and .gitignore](references/setup.md)
 - [Formatter settings and formatting Markdown, JSON, YAML or TOML](references/oxfmt.md)
 - [GitHub Actions](references/ci.md)
 - [Zed](references/zed.md)
-- [Licenses](references/licenses.md)
 - [Changelogs and release notes](references/release.md)
+
+## Development commands
+
+- Use Just for shared setup and common tasks like `dev` and `prod`. Skip it without shared tasks.
+- Keep standard recipes like `fmt`, `check` and `test` even for one tool.
+- Prefer existing tools over custom recipes. Replace standalone script and app wrappers with the direct command in the docs.
+- Keep defaults and validation in configuration or scripts.
+- Ask for confirmation in maintenance scripts before deleting data.
 
 ## Writing
 

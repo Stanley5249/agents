@@ -20,5 +20,5 @@ Limit routine cleanup to this session's leftovers. Include older items on reques
 
 ## Finish
 
-- Remove obsolete links, settings, ignore rules and docs.
+- Remove links, settings, ignore rules and docs that refer to what you deleted.
 - Report leftovers needing attention. Measure space freed only for disk cleanup.

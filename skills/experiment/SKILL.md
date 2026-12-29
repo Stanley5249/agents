@@ -23,6 +23,7 @@ description: Use when planning, running, or reporting experiments, benchmarks, p
 
 - Lead with the conclusion and before/after values, units and conditions.
 - Reconcile parts with totals and explain surprises against earlier results.
-- Omit numbers you cannot explain. Distinguish measurements, estimates and guesses.
+- Find out what each number measures and why it changed, or omit it.
+- Distinguish measurements, estimates and guesses.
 - Record the commit, command and settings for reproduction.
 - Keep failures that rule out an approach.

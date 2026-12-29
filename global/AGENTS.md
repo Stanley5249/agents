@@ -52,7 +52,7 @@ Include these sections when relevant:
 
 ## Version control
 
-- Give one review per task. Include the commit range for multiple commits, or list them if mixed with unrelated work.
+- Give me one review per task. Include the commit range for multiple commits, or list them if mixed with unrelated work.
 - Stay on the task or target branch across commits if already there.
 - Allow one writer per checkout. Share read-only work and use separate worktrees for concurrent edits.
 

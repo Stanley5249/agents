@@ -10,7 +10,7 @@
 
 ## Placement
 
-Use the smallest suitable section. Split topics readers need separately. Keep clear names. Choose new filenames as needed.
+Use the smallest suitable section. Split topics readers need separately. Keep clear existing names. Default to these names when creating new guides.
 
 | File                   | Purpose                             |
 | ---------------------- | ----------------------------------- |

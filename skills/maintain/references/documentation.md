@@ -1,40 +1,38 @@
 # Documentation
 
-## Decide what to keep
+- Keep what readers need and cannot recover reliably. Prefer fixing an interface or adding a check when that removes the need.
+- Keep facts in one place unless repeating a short, stable fact saves a lookup.
+- Keep defaults in configuration, arguments in help, fields in schemas and contracts beside APIs. Link for details.
+- Show common tasks with runnable examples. Explain hidden assumptions.
+- Preserve cross-module constraints, rejected alternatives' reasons and limits on evidence.
+- Omit progress, temporary plans and experiment logs. Keep only maintained roadmaps.
+- Make guides usable from a fresh checkout without private discussions.
 
-- Name the reader, the task and the mistake the text prevents. Drop text that serves no reader.
-- Keep defaults in configuration, arguments in help, field definitions in schemas and API contracts beside the API. Link to them when readers need details.
-- Prefer a runnable example for common tasks. Explain any assumptions the example cannot show.
-- Keep constraints that span modules, reasons a tempting alternative failed and limits on what evidence proves.
-- Leave task progress, temporary plans and experiment logs outside permanent guides. Keep a roadmap only when someone maintains it for readers.
-- Make the guide usable from a fresh checkout without local artifacts or private discussions.
+## Placement
 
-## Choose a home
+Use the smallest suitable section. Split topics readers need separately. Keep clear names. Choose new filenames as needed.
 
-Use the smallest existing section that answers the question. Split a guide when readers need the topics independently. The names below are defaults for new files, not a checklist or a required outline.
+| File                   | Purpose                             |
+| ---------------------- | ----------------------------------- |
+| `README.md`            | Purpose, quick start and navigation |
+| `CONTRIBUTING.md`      | Development and testing             |
+| `AGENTS.md`            | Rules agents would miss             |
+| `CHANGELOG.md`         | User-visible changes by release     |
+| `docs/architecture.md` | Boundaries a rewrite must preserve  |
+| `docs/decisions.md`    | Reasons and when to reconsider      |
+| `docs/ui.md`           | Screen appearance and behavior      |
+| `docs/usage.md`        | Tasks beyond setup                  |
+| `docs/glossary.md`     | Unfamiliar shared terms             |
+| `docs/migration.md`    | Supported upgrades                  |
 
-| File                   | Reader's question                                                  |
-| ---------------------- | ------------------------------------------------------------------ |
-| `README.md`            | What does this do, how do I start and where do I look next?        |
-| `CONTRIBUTING.md`      | How do I change and test the project?                              |
-| `AGENTS.md`            | What project rules would an agent otherwise miss?                  |
-| `CHANGELOG.md`         | What changed for users between releases?                           |
-| `docs/architecture.md` | Which boundaries and constraints must survive a rewrite?           |
-| `docs/decisions.md`    | Why did we choose this approach, and when should we reconsider it? |
-| `docs/ui.md`           | How should screens look and behave?                                |
-| `docs/usage.md`        | How do I complete tasks beyond the quick start?                    |
-| `docs/glossary.md`     | What do unfamiliar terms used across guides mean?                  |
-| `docs/migration.md`    | How do users upgrade from a supported older version?               |
+- Name other guides by subject in lowercase kebab-case, like `docs/replay-format.md`.
+- Title the README after the project. Use "Contributing" and "Agent instructions" for those guides.
+- Show a common task early in the README. Put prerequisites and installation links where needed.
+- Link by task. Add nested READMEs only for local navigation.
 
-- Name other guides after the subject in lowercase kebab-case, such as `docs/replay-format.md`. Avoid vague names such as `design.md` and `notes.md`.
-- Use the project name as the README title. Default to "Contributing" and "Agent instructions" for the corresponding guides.
-- Show a common task early in the README. Give prerequisites and installation links where readers need them.
-- Link to deeper guides by task. Add a nested README only when a directory needs its own navigation.
+## Migration
 
-## Migrate existing guides
-
-- Read the content before mapping old names to new ones. Keep established names that already convey the subject.
-- Remove stale material and merge duplicates before renaming. Preserve the reasons, evidence and limits that still affect decisions.
-- Update links, heading anchors, instructions and tooling together. Preserve published links that readers still rely on.
-- Check references to old names and follow links from the README. Verify that a new reader can find the answer without knowing the old layout.
-- Retire upgrade instructions when the versions they cover leave support.
+- Read, prune and deduplicate before renaming. Keep relevant reasons, evidence and limits.
+- Update links, anchors, instructions and tooling together. Preserve published links still in use.
+- Search for old names and test discovery from the README.
+- Retire upgrade steps for unsupported versions.

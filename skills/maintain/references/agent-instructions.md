@@ -1,47 +1,27 @@
 # Agent instructions
 
-## Fix a repeated mistake
+## Decide whether to write
 
-Use the first option that works:
+- Fix code or defaults first. Automate rules without exceptions before adding prose.
+- Keep explicit preferences, workflows and approval limits even without incidents. Drop other rules agents already follow unaided.
+- Generalize beyond the incident. Omit one-time requests and model workarounds that constrain other models.
+- State the goal, constraints and desired action. Leave methods open.
 
-1. Change the code or the default so the mistake cannot happen.
-2. Enforce rules without exceptions through a check, linter, hook, or permission rule.
-3. Write a rule.
+## Placement
 
-## Decide what to write
+- Write each rule once at the narrowest useful scope.
+- Reserve `AGENTS.md` for non-obvious rules most tasks need. Link project workflows and design by task.
+- Merge `CLAUDE.md` into `AGENTS.md`. Delete `CLAUDE.md` if Claude Code reads `AGENTS.md` directly. Otherwise leave only `@AGENTS.md`.
+- Keep project standards local. Put shared topic workflows in skills.
 
-- Add a rule only when agents get something wrong without it. Delete rules that fail this test.
-- Keep explicit preferences, workflows, and approval limits even without a past mistake.
-- Trust the agent's default behavior. Too many warnings make agents slow and overly careful.
-- Link documents by task instead of requiring agents to read them before every edit.
-- Keep model-specific workarounds out of shared rules when they can overconstrain other models.
-- Write the general lesson behind an incident. Leave out one-time requests and the incident itself.
-- Give the goal and the constraints instead of a fixed procedure.
-- Say what to do instead of what to avoid.
+## Skills
 
-## Decide where it goes
-
-- Keep `AGENTS.md` to what agents need in most tasks and cannot learn from the code.
-- Put project workflows and design in the project's documents, and link to them.
-- Put knowledge that several projects need for one topic in a skill.
-- Write each rule in one place, at the narrowest scope that covers it.
-
-## Write a skill
-
-- Look for an existing skill to extend first.
-- Describe when to use the skill in the user's words. Keep it short and include key file names such as `README.md`.
-- Keep common instructions in `SKILL.md`. Move setup and rare workflows to references and link to them by file or task.
-- Keep the workflow in the skill and the project's standards in the project.
-- Check what the skill encourages overall. A skill full of recipe examples makes agents add recipes.
+- Extend an existing skill when possible.
+- Describe triggers briefly in the user's words with key filenames like `README.md`.
+- Keep common guidance in `SKILL.md`. Link setup and rare workflows by task or file.
 
 ## Review
 
-- Read the rules as a new agent with no context, and remove what you would do anyway.
-- When agents ignore a rule, check whether it loads, conflicts with another rule, or is buried before making it stricter.
-- Compare real tasks with and without a rule change before relying on it to change agent behavior.
-
-## CLAUDE.md
-
-- Merge project instructions from `CLAUDE.md` into `AGENTS.md`.
-- Remove `CLAUDE.md` when Claude Code reads `AGENTS.md` directly.
-- Otherwise, keep only `@AGENTS.md` in `CLAUDE.md`.
+- Read as a new agent. Check what examples encourage, such as adding unnecessary recipes.
+- Check loading, conflicts and visibility before strengthening an ignored rule.
+- Compare real tasks with and without the change before relying on it.

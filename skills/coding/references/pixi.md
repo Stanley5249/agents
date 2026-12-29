@@ -1,23 +1,15 @@
 # Pixi
 
-Look up settings you are not sure about in the [Pixi documentation](https://pixi.prefix.dev/).
-
-## Run tools
-
+- Check uncertain settings in the [Pixi docs](https://pixi.prefix.dev/).
 - Call global tools directly instead of through `pixi exec`.
+- Add features or environments beyond default only for conflicts or different package needs.
 
-## Environments
+## pyproject.toml
 
-- Start with the default environment. Add a feature or another environment only when packages conflict or a task needs a different set.
-
-## Python manifests
-
-In a workspace that uses `pyproject.toml`:
-
-- Prefer the standard fields shared with uv, such as `dependencies` under `[project]` and `[dependency-groups]`.
-- Set the Python version with `requires-python` under `[project]`. Pixi uses that constraint for its Python dependency.
-- Keep only packages that require conda in `[tool.pixi.dependencies]`.
-- Add the `dev` dependency group to the default environment. Pixi installs the group's packages from PyPI.
+- Prefer uv-compatible `[project]` dependencies and `[dependency-groups]`.
+- Set Python via `[project]`'s `requires-python`.
+- Reserve `[tool.pixi.dependencies]` for conda-only needs.
+- Include the PyPI `dev` group in the default environment.
 
 ```toml
 [tool.pixi.environments]

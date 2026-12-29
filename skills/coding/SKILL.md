@@ -5,32 +5,19 @@ description: Use when designing, developing, reviewing, debugging, or testing so
 
 # Coding
 
-Read the guide that matches the task:
+Read the relevant guides:
 
 - [Python](references/python.md)
 - [Rust](references/rust.md)
-- [JavaScript](references/javascript.md)
+- [JavaScript, TypeScript and Svelte](references/javascript.md)
 - [Pixi](references/pixi.md)
 
-## Tools
+## Defaults
 
-- Prefer to add a tool as a dev dependency when it needs the project environment. Otherwise, use the latest release through a global installation, `bunx <tool>@latest`, or `uvx <tool>@latest`.
-- Use package managers' lock flags only in CI, and only when the action does not already enforce the lockfile.
-
-## Files
-
-- Aim for around 400 lines of production code per source file when modularization can improve maintenance and readability.
-
-## Lints
-
-- Prefer to set the strictest linting and type-checking modes in the project configuration.
-- Suppress a rule within a small scope and write down why.
-- Disable a rule at file scope or above in the project configuration.
-
-## Logging
-
-- Introduce logging into the application early.
-
-## Data
-
-- Use libraries for parsing external data instead of parsing it manually.
+- Prefer dev dependencies for tools needing the project environment. Otherwise prefer latest global releases, `bunx <tool>@latest` or `uvx <tool>@latest`.
+- Use lock flags only in CI when the action doesn't enforce the lockfile.
+- Aim for around 400 lines of production code per file when splitting improves readability and maintenance.
+- Prefer the strictest lint and type settings in project configuration.
+- Keep suppressions narrow and explain why. Configure file-wide or broader exceptions in project settings.
+- Add application logging early.
+- Parse external data with libraries.

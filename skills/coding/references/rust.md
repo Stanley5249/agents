@@ -1,42 +1,41 @@
 # Rust
 
-## Code
+- Suppress lints with `#[expect(..., reason = "...")]` instead of `#[allow]`.
+- State invariants in `expect` messages, like `expect("worker never exits before the app does")`.
+- Guard synchronous cleanup and log failures inside the guard.
+- Await async cleanup in the owning function.
 
-- Suppress a lint with `#[expect(..., reason = "...")]` instead of `#[allow]`.
-- In `expect` messages, state the invariant, such as `expect("worker never exits before the app does")`.
-- Use a guard for synchronous cleanup and log cleanup failures inside the guard.
-- Await async cleanup in the function that owns the resource, because `Drop` cannot await or return an error.
-
-## Modules and imports
+## Imports and tests
 
 - Import types and traits by name.
-- Allow glob imports only for a `prelude` module or for `super::*` in a test module.
-- For functions in another module of the same crate, use the module path at the call site instead of importing the function.
-- When tests take more space than the code they test, move the tests to `<module>/tests.rs`. Declare the test module with `#[cfg(test)] mod tests;`.
+- Limit globs to preludes and `super::*` in tests.
+- Qualify same-crate functions from other modules at call sites.
+- Move tests longer than their subject to `<module>/tests.rs` with `#[cfg(test)] mod tests;`.
 
 ## Tracing
 
-- Add `#[instrument(skip_all, fields(...))]` to the function that runs each unit of work, such as a request, job, or child process.
-- Add `err` only where the error is handled, not where the error is passed to the caller.
-- Use `level = "debug"` for spans created frequently, such as a query that runs on every screen refresh.
-- Write fixed lowercase messages, such as `failed to <verb> <object>` or `worker started`.
-- Put variable values in fields, and use the same field name for the same value across events and spans.
+- Instrument each unit of work, like a request or job, with `#[instrument(skip_all, fields(...))]`.
+- Add `err` where you handle the error. Skip callers that only propagate it.
+- Use `level = "debug"` for frequent spans.
+- Write fixed lowercase messages like `worker started`.
+- Use consistent field names for variable values across spans and events.
 
 ## Checks
 
-- Prefer `cargo clippy` over `cargo check` during development, and check all workspace members and targets.
-- Run `cargo test --workspace --doc` separately when using nextest or `cargo test --all-targets`.
+- Prefer `cargo clippy --workspace --all-targets` over `cargo check`.
+- Run `cargo test --workspace --doc` separately with nextest or `cargo test --all-targets`.
+- Use [cargo-nextest](https://nexte.st/) when tests support process isolation.
+- Use [cargo-llvm-cov](https://github.com/taiki-e/cargo-llvm-cov) for coverage.
+- Use [cargo-deny](https://embarkstudios.github.io/cargo-deny/) for dependencies, licenses and advisories.
 
-## Workspace
+## Setup
 
-- Put workspace members under `crates/` or in sibling directories listed in the root `Cargo.toml`.
-- Start with a workspace even for one crate when a second crate is likely, because restructuring later is more disruptive.
-- Keep the `-core` crate free of UI or framework dependencies, so `cargo test` can test the core logic on its own.
-- Use the app or CLI crate only to connect the core to the UI or framework.
-
-## Lints and formatting
-
-- Use these workspace lints in the root `Cargo.toml`. The negative priority lets individual lint settings override `pedantic`.
+- Start a workspace when a second crate is likely. List siblings or `crates/` members in the root `Cargo.toml`.
+- Keep `-core` testable without UI or framework dependencies. Limit app or CLI crates to integration.
+- Declare toolchain and components in `rust-toolchain.toml`. Prefer stable. Pin for required features or regressions.
+- Keep rustfmt defaults unless deviations have documented reasons.
+- Fail CI on compiler, Clippy and rustdoc warnings.
+- Set these root lints and inherit with `workspace = true` under each member's `[lints]`.
 
 ```toml
 [workspace.lints.clippy]
@@ -44,18 +43,3 @@ pedantic = { level = "warn", priority = -1 }
 allow_attributes = "warn"
 allow_attributes_without_reason = "warn"
 ```
-
-- In each member's `Cargo.toml`, add `workspace = true` under `[lints]` to inherit the workspace settings.
-- Use rustfmt's defaults unless a setting has a stated reason.
-- Treat compiler, Clippy, and rustdoc warnings as errors in CI.
-
-## Toolchain
-
-- Declare the toolchain and required components in `rust-toolchain.toml`.
-- Prefer stable Rust. Pin a toolchain when a required feature or regression warrants it.
-
-## Tools
-
-- Use [cargo-nextest](https://nexte.st/) when the test suite supports running each test in a separate process.
-- Use [cargo-llvm-cov](https://github.com/taiki-e/cargo-llvm-cov) for coverage reports.
-- Use [cargo-deny](https://embarkstudios.github.io/cargo-deny/) for dependency, license, and advisory checks.

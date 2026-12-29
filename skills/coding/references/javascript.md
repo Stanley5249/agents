@@ -1,21 +1,16 @@
 # JavaScript and TypeScript
 
-- Use Bun as the runtime and package manager.
+- Use Bun for runtime, packages and `bun test`. Keep only `bun.lock` for JavaScript.
 - Ask before adding or using Node.js.
-- Prefer TypeScript for application code.
-- Keep `bun.lock` as the only JavaScript lockfile.
-- Run tests with `bun test`.
-- Avoid repeating justfile recipes in `package.json`.
+- Prefer TypeScript for apps.
+- Avoid duplicating justfile recipes in `package.json`.
 
-## Lint and type checking
-
-### JavaScript and TypeScript without Svelte
+## Without Svelte
 
 - Add `oxlint` and `oxlint-tsgolint` to `devDependencies`.
-- Enable `typeAware`, `typeCheck`, and `denyWarnings` under `options` in `.oxlintrc.json`.
+- Enable `typeAware`, `typeCheck` and `denyWarnings` in `.oxlintrc.json` under `options`.
 
-### Svelte
+## Svelte
 
-- Use ESLint with `typescript-eslint` and `eslint-plugin-svelte`.
-- Run ESLint with `--max-warnings 0`.
-- Type-check Svelte projects with `svelte-check`.
+- Run ESLint with `typescript-eslint`, `eslint-plugin-svelte` and `--max-warnings 0`.
+- Type-check with `svelte-check`.

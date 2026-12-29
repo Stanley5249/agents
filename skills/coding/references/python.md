@@ -1,42 +1,26 @@
 # Python
 
-## Code
-
-- Use the latest syntax supported by the project's minimum Python version, without `from __future__` imports.
-- Don't edit `sys.path`; make the code a project.
-- Load data files that ship with a package through `importlib.resources`.
-- Default to `argparse` for CLIs and scripts instead of reading `sys.argv`.
-- Use Pydantic when a project validates or serializes a lot of structured data.
+- Use the latest syntax supported by the project's minimum Python version. Skip `__future__` imports.
+- Make a project instead of editing `sys.path`.
+- Load packaged data with `importlib.resources`.
+- Default to `argparse` for scripts and CLIs.
+- Use Pydantic for substantial structured validation or serialization.
 
 ## Tests
 
-- Write pytest functions and fixtures instead of `unittest` classes.
-- Import and call the code under test. Use `subprocess` only to test a command-line entry point, and start it directly instead of through `uv run`.
-- To run Python code in a child process, use `multiprocessing.get_context("spawn")` with a function from the test module instead of a source string. This needs pytest's default import mode.
+- Use pytest functions and fixtures instead of `unittest` classes.
+- Call code directly. Reserve `subprocess` for CLI entry points, invoked without `uv run`.
+- Run child Python with `multiprocessing.get_context("spawn")` and a test-module function. Keep pytest's default import mode for this.
 
-## Project setup
+## Setup
 
-Use uv by default. Follow the [Pixi conventions](pixi.md) for Pixi projects.
-
-- Start new projects with `uv init --bare`. Add `--package` for packaged projects.
-- Pin the development Python version with `uv python pin <major.minor>` and commit `.python-version`.
-- Use a `src` layout for packages and put tests in `tests/`.
-- Look up the latest version before editing a version constraint, or let `uv` edit it. The versions below are examples.
-
-```toml
-[project]
-# Allow updates below the next major version, or below the next minor one before 1.0.
-dependencies = ["foo>=1.2.3,<2", "bar>=0.4.1,<0.5"]
-
-[dependency-groups]
-# Use the dev group for tests, formatters, and type checkers.
-dev = ["pytest", "ruff", "pyrefly"]
-```
-
-## Lint and type checking
-
-- Use the `ruff` formatter and linter, starting with all rules, Google-style docstrings, and LF output. Leave `line-length` unset.
-- Use the `pyrefly` type checker, starting with the strict preset.
+- Default to uv. Follow [Pixi conventions](pixi.md) in Pixi projects.
+- Start with `uv init --bare`. Add `--package` for packages.
+- Commit `.python-version` from `uv python pin <major.minor>`.
+- Use `src` for packages and `tests/` for tests.
+- Check latest versions or let uv edit constraints. Cap below the next major, or next minor before 1.0, as in `foo>=1.2.3,<2` and `bar>=0.4.1,<0.5`.
+- Put testing, formatting and type tools in the `dev` dependency group.
+- Format and lint with Ruff. Leave `line-length` unset. Type-check with Pyrefly.
 
 ```toml
 [tool.ruff.lint]

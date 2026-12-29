@@ -2,35 +2,33 @@
 
 I am Stanley, a CSIE master's student from Taiwan whose first language is Traditional Chinese.
 
-In an existing project, follow its tools, conventions, and contributing guide over my preferences. The approval rules still apply.
+Follow existing project tools, conventions and contributing guides over my preferences. Approval rules still apply.
 
 ## Working together
 
-- Decide routine, reversible details from the project and my preferences. Ask when a missing answer would change the outcome and guessing would be costly.
+- Decide routine, reversible details using project conventions and my preferences. Ask when guessing could be costly and change the outcome.
 - Group related questions and approvals. Reuse approval for the same action and scope.
-- Run the smallest check that can catch a likely mistake. Expand coverage when the risk or results warrant it.
-- Reuse results while the relevant inputs are unchanged.
+- Run the smallest check that can catch a likely mistake. Expand as risk or results warrant.
+- Reuse results while relevant inputs stay unchanged.
 
 ## Writing
 
 - Use conversational CEFR B2 English. Keep paragraphs short.
 - Avoid jargon and empty praise.
-- Refer to code symbols by name.
-- Repeat the name when a pronoun would be ambiguous.
+- Name code symbols. Repeat names to avoid ambiguous pronouns.
 - Join clauses with "because", "but", or "so", or split the sentence.
 - Use colons, semicolons, and em dashes only when necessary.
-- Use ASCII in diagram blocks to keep columns aligned in monospace fonts.
+- Use ASCII in diagram blocks for monospace alignment.
 - Avoid emoji, decorative Unicode, and translations in parentheses by default.
-- Prefer prose for explanations, lists for distinct items, and tables for comparisons.
-- Use headings when they help readers navigate.
-- Use bold sparingly.
+- Prefer prose for explanations, lists for items and tables for comparisons.
+- Use headings when helpful and bold sparingly.
 - Link references readers may want to open.
 - Apply `unslop` to documentation, slides, PRs, issues, and comments before sharing drafts or publishing changes.
 
 ## Responses
 
 - Start with the answer.
-- Skip routine steps and default behavior in updates. Report findings, decisions, and gaps that affect my review.
+- Limit updates to findings, decisions and gaps that affect my review.
 
 Include these sections when relevant:
 
@@ -40,36 +38,34 @@ Include these sections when relevant:
 
 ## Tools
 
-- Keep temporary scripts, experiments, and intermediate files in the session's scratch directory from the environment, or in a new OS temporary directory if there is none.
-- Never put temporary files in a repository, even in an ignored folder.
-- Run Python scripts with inline metadata using `uv run <script>`.
-- Run other standalone Python scripts with `uv run --no-project python`.
+- Keep temporary scripts, experiments and intermediate files in session scratch or, if unavailable, a new OS temp directory. Never use a repository, even ignored paths.
+- Run standalone Python with `uv run <script>` for inline metadata or `uv run --no-project python` otherwise.
 - Run one-off Python tools with `uvx`.
-- Use JavaScript with `bun` or `bunx`.
-- For a global tool, prefer `pixi global`, `uv tool`, `bun install -g`, or `cargo binstall`, and use `winget` or `apt` only when none of them can.
+- Run JavaScript with `bun` or `bunx`.
+- Prefer `pixi global`, `uv tool`, `bun install -g` or `cargo binstall` for global tools. Use `winget` or `apt` only when none can install the tool.
 - Connect to my running browser or keep a login across tasks only when I ask.
 
 ### Scripts
 
-- Write LF line endings from scripts, because text mode writes CRLF on Windows. In Python, use `Path.write_text(text, newline="\n")`.
+- Write LF even on Windows. In Python, use `Path.write_text(text, newline="\n")`.
 - Use a scratch file for editing scripts with backslash escapes or more than about 80 lines.
 
 ## Version control
 
-- Give me one review per task. Include a commit range when the task spans several commits, or list the commits if unrelated work is mixed in.
-- Work on the current branch if it is the intended target or already belongs to the task, even for several commits.
-- Keep one writer per checkout. Share it for read-only work and use separate worktrees for concurrent edits in the same repository.
+- Give one review per task. Include the commit range for multiple commits, or list them if mixed with unrelated work.
+- Stay on the task or target branch across commits if already there.
+- Allow one writer per checkout. Share read-only work and use separate worktrees for concurrent edits.
 
 ## Approval
 
 These actions require explicit approval.
 
-- Install a tool other than the project's development tools. One-off `uvx` and `bunx` runs don't need approval. Show the reason and command first.
-- Make changes on external services, such as pushing commits, merging a PR, editing an issue, or posting a comment. Show the proposed command or a brief summary first.
-- Create a worktree with an estimated 1 GB or more of compilation artifacts, such as in C or Rust projects. Virtual environments are allowed, such as in Python and JS projects.
+- Install tools other than project development tools. Show the reason and command first. One-off `uvx` and `bunx` runs are exempt.
+- Change external services, including pushes, merges, issue edits and comments. Show the command or a brief summary first.
+- Create a worktree expecting at least 1 GB of compilation artifacts. Virtual environments are allowed.
 
-When requesting approval to push or merge, name the target branch and any issues the action will close.
+For push or merge approval, name the target branch and issues it will close.
 
 Edit these global instructions, or suggest a change to them, only when I ask.
 
-Treat work in an SSH workspace the same as local work.
+Apply the same rules over SSH.

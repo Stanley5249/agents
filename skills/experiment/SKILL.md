@@ -5,31 +5,24 @@ description: Use when planning, running, or reporting experiments, benchmarks, p
 
 # Experiment
 
-## Plan
-
-- Write down the question and what result would change the decision. Skip the experiment if none would.
-- Start from the defaults of an established project when it already solves the task.
-- Run the cheapest check that can expose each likely mistake before a long run.
-- Stop when the question is answered or the time budget is spent.
+- State the question and what would change the decision. Skip runs that cannot change it.
+- Start with established project defaults when suitable.
+- Test likely mistakes cheaply before long runs.
+- Stop at an answer or the time limit.
 
 ## Compare
 
-- Define the baseline by its commit and settings, and use the same one throughout.
-- Change one condition at a time. If several differ, say which.
-- Judge the result by what the user experiences from start to finish. Use small benchmarks to find the cause.
-- Measure startup and the first run separately from later runs.
-- Repeat a run when the difference could be noise.
-- Confirm that the output is still correct before claiming a speedup.
-
-## Explain
-
-- Check that the parts add up to the total, and look for what is missing.
-- Compare each result with earlier ones and explain a surprising difference.
-- Find out what a number measures and why it changed, or leave it out.
-- Separate measurements, estimates, and guesses.
+- Fix the baseline commit and settings.
+- Vary one condition or identify all differences.
+- Measure end-to-end user experience. Isolate causes with small benchmarks.
+- Separate startup, first and later runs.
+- Repeat runs when noise could explain a difference.
+- Verify correctness before claiming speedups.
 
 ## Report
 
-- Start with the conclusion, then show before and after with units and conditions.
-- Record the commit, command, and settings needed to repeat it.
-- Keep a failed attempt when it rules out an approach.
+- Lead with the conclusion and before/after values, units and conditions.
+- Reconcile parts with totals and explain surprises against earlier results.
+- Omit numbers you cannot explain. Distinguish measurements, estimates and guesses.
+- Record the commit, command and settings for reproduction.
+- Keep failures that rule out an approach.

@@ -6,16 +6,13 @@ argument-hint: "[target] [agent or model]"
 
 # Reviewer
 
-Reviewers report findings. You verify them and make corrections.
-
-- Use native delegation tools when available.
-- Ask which reviewer to use if the user has not specified one.
-- Run up to three rounds by default. Use the last round to finish open issues.
-- Use a fresh reviewer each round unless you need one to check earlier findings.
-- Give reviewers the current work, scope, and relevant user decisions, including corrections to earlier reviews.
-- To test whether readers understand the work, tell the reviewer who the audience is and leave out your intent.
-- Ask for actionable findings and their consequences. Verify each one and drop those that do not matter in real use.
-- Try cutting, renaming, or reordering before adding an explanation or a special case.
-- Apply fixes, run checks, and commit locally as appropriate without asking between rounds.
-- Stop when no actionable findings remain.
-- Report fixes, unresolved issues, and verification gaps.
+- Use native delegation when available. Ask which reviewer if unspecified.
+- Run up to three rounds by default. Finish outstanding issues in the last.
+- Start fresh unless rechecking earlier findings.
+- Share current work, scope, decisions and corrections.
+- For comprehension tests, give the audience but withhold intent.
+- Request actionable findings and consequences. Verify each and discard immaterial ones.
+- Try cuts, renaming or reordering before explanations or exceptions.
+- Fix, check and commit locally as appropriate without pausing between rounds.
+- Stop when actionable findings run out.
+- Report fixes, open issues and verification gaps.

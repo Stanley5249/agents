@@ -5,12 +5,11 @@ description: Use when the user asks to be interviewed, or when a choice only the
 
 # Interview
 
-- Read the code, documents, and past decisions first. Ask only what they leave open.
-- Decide small, reversible choices yourself and list them with your questions.
-- Ask up to three questions per round, starting with what changes the result most. Aim for one or two rounds.
-- Give each question enough context to stand alone. Explain unfamiliar terms and what the answer changes.
-- Offer concrete options and recommend one with a reason. Accept a mix or a new idea.
-- Use the question tool for short options and chat when the choice needs a diagram or more context.
-- When the answer is "not sure", choose and say what you chose.
-- Flag answers that conflict with evidence or an earlier decision.
-- Summarize the decisions and any open questions. Start work only if the user asked for it.
+- Resolve what you can from code, docs and past decisions. List reversible choices you made.
+- Ask the highest-impact questions first, up to three per round. Aim for one or two rounds.
+- Make each question self-contained. Explain terms and consequences.
+- Offer concrete options and justify a recommendation. Accept combinations and alternatives.
+- Use the question tool for short options and chat for diagrams or longer context.
+- When I am unsure, choose and tell me what you chose.
+- Flag conflicts with evidence or earlier decisions.
+- Summarize decisions and open questions. Start work only on request.

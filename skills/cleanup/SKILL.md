@@ -1,27 +1,24 @@
 ---
 name: cleanup
-description: Use when the user asks to clean up, wrap up, or free disk space, and after your own work leaves files, processes, worktrees, or branches behind.
+description: Use for cleanup, wrap-up or disk space requests and when your work leaves files, processes, worktrees or branches to clean up.
 ---
 
 # Cleanup
 
-After your own work, clean up what the session created. Include older leftovers when the user asks for a cleanup.
+Limit routine cleanup to this session's leftovers. Include older items on request.
 
-## Decide
-
-- Delete what can be regenerated without asking, such as temporary files, logs, caches, and build outputs.
-- Find out what made an unfamiliar file and whether anything still uses it. Being unsure is a reason to look, not to keep it.
-- Ask before deleting model weights, datasets, trained models, uncommitted work, or the user's own files. Leave private files unopened.
-- Keep servers and jobs the user asked for, and files that another process has open.
+- Remove what you can regenerate without asking, like caches and build outputs.
+- Check unfamiliar files for origin and current use. Separate user work from generated files in mixed folders.
+- Ask before deleting weights, datasets, trained models, uncommitted work or user files. Leave private files unopened.
+- Keep requested servers and jobs, and files open elsewhere.
 
 ## Git
 
-- Check the task branch against its intended target. For a squash or rebase, compare the changes and check for later commits on the branch.
-- Keep a worktree if anyone still uses it or it contains unsaved work, including ignored files the user needs.
-- Remove the task's clean, idle worktree after the merge, then delete its local branch once you verify the target includes all its changes.
-- Keep unmerged work unless the user explicitly discards it. Report the branch and what remains.
+- Verify the intended target includes all branch changes. After squash or rebase, compare content and check later commits.
+- After merge, remove the clean, idle worktree before deleting its local branch. Protect needed ignored files too.
+- Keep and report unmerged branches and remaining work unless explicitly discarded.
 
 ## Finish
 
-- Remove links, settings, ignore rules, and documentation that refer to what you deleted.
-- Report leftovers that need attention. Measure space freed only for disk cleanup.
+- Remove obsolete links, settings, ignore rules and docs.
+- Report leftovers needing attention. Measure space freed only for disk cleanup.

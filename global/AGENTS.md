@@ -1,6 +1,6 @@
 ## About me
 
-I am Stanley, a CSIE master's student from Taiwan whose first language is Traditional Chinese.
+I am a CSIE master's student from Taiwan. My first language is Traditional Chinese.
 
 Follow existing project tools, conventions and contributing guides over my preferences. Approval rules still apply.
 

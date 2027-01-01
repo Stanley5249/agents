@@ -39,7 +39,7 @@ Keep application logic in CLIs or scripts. Check uncertain syntax in the [Just R
 - Reuse Pixi tasks or package scripts.
 - Use one package runner per command, like `uv run ruff`. Reserve `uvx` and `bunx` for undeclared tools.
 - Call global tools directly. Skip install recipes.
-- Set output flags like `--quiet` and `--output-format=concise` in recipes.
+- Keep command echo enabled. Never use `set quiet`. Reduce tool output with flags like `--quiet` or `--output-format=concise`.
 - Use `[confirm("...")]` for irreversible actions unless already confirmed by the tool.
 
 ## Arguments

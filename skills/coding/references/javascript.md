@@ -13,4 +13,5 @@
 ## Svelte
 
 - Run ESLint with `typescript-eslint`, `eslint-plugin-svelte` and `--max-warnings 0`.
-- Type-check with `svelte-check`.
+- Limit ESLint caching to fast local checks. Run type-aware lint without the cache in CI because changes to imported types can affect unchanged files.
+- Type-check with `svelte-check`. Use `--incremental` locally and exclude its cache directory from Git and linting.

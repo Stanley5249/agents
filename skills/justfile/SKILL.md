@@ -73,7 +73,7 @@ fmt: _oxfmt _just-fmt
 check: (_oxfmt "--check") (_just-fmt "--check")
 
 _oxfmt *args:
-    bunx oxfmt@latest {{ args }}
+    bunx --bun oxfmt@latest {{ args }}
 
 _just-fmt *args:
     just --fmt {{ args }}

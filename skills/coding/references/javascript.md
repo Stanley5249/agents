@@ -1,7 +1,8 @@
 # JavaScript and TypeScript
 
 - Use Bun for runtime, packages and `bun test`. Keep only `bun.lock` for JavaScript.
-- Set `bun = true` under `[run]` in `bunfig.toml` so package binaries run with Bun even when their shebang names Node.js.
+- Set `bun = true` under `[run]` in `bunfig.toml` beside `package.json`. Run package binaries with `bun run` from that directory.
+- Use `bunx --bun` for undeclared tools because `bunx` ignores the runtime setting.
 - Ask before adding or using Node.js.
 - Prefer TypeScript for apps.
 - Avoid duplicating justfile recipes in `package.json`.

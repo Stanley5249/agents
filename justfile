@@ -24,7 +24,7 @@ _ruff *args:
     uv run ruff --quiet {{ args }}
 
 _oxfmt *args:
-    bunx oxfmt@latest {{ args }}
+    bunx --bun oxfmt@latest {{ args }}
 
 _just-fmt *args:
     just --fmt {{ args }}
